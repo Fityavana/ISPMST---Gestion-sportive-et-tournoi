@@ -1,0 +1,23 @@
+<header class="ps-header">
+  <nav class="container-xl d-flex flex-wrap align-items-center py-2" aria-label="Navigation principale">
+    <a class="ps-brand d-flex align-items-center gap-2 text-decoration-none" routerLink="">
+      <img src=".\assets\img\logo\logo_trial.png" width="44" height="44" alt="foot"/>
+      <span class="ps-brand__name">ISPMST</span>
+    </a>
+
+    <input type="checkbox" id="psNavToggle" class="ps-toggle visually-hidden">
+    <label for="psNavToggle" class="ps-burger ms-auto d-lg-none">
+      <i class="bi bi-list" aria-hidden="true"></i>
+      <span class="visually-hidden">Ouvrir ou fermer le menu</span>
+    </label>
+
+    <ul class="ps-menu list-unstyled mb-0 ms-lg-auto">
+      <li class="navlink"><a class="ps-link" routerLink="" routerLinkActive="is-active" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{exact: true}">Accueil</a></li>
+      <li *ngIf="authService.isAuthenticated()" class="navlink"><a class="ps-link" routerLink="/resulta" routerLinkActive="is-active" ariaCurrentWhenActive="page">Équipes</a></li>
+      <li *ngIf="authService.isAuthenticated()" class="navlink"><a class="ps-link" routerLink="/matches" routerLinkActive="is-active" ariaCurrentWhenActive="page">Match</a></li>
+      <li *ngIf="authService.isAuthenticated()" class="navlink"><a class="ps-link" routerLink="/register" routerLinkActive="is-active" ariaCurrentWhenActive="page">S'inscrire</a></li>
+      <li *ngIf="!authService.isAuthenticated()" class="navlink nav-lgoin"><a class="btn btn-primary btn-sm" routerLink="/identification">Connexion</a></li>
+      <li *ngIf="authService.isAuthenticated()" class="navlink nav-lgoin"><a class="btn btn-primary btn-sm" routerLink="/profile">Profil</a></li>
+    </ul>
+  </nav>
+</header>

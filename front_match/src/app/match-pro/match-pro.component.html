@@ -1,0 +1,44 @@
+<app-header></app-header>
+<div class="container-xl py-4 py-lg-5">
+  <h1 class="h3 text-white mb-4"><b>Liste des matchs prévus:</b></h1>
+  <div class="card ps-rise">
+    <div class="table-responsive">
+      <div class="p-4" *ngIf="loader" role="status">
+        <span class="visually-hidden">Loading...</span>
+        <div class="ps-skeleton mb-3"></div>
+        <div class="ps-skeleton mb-3 w-75"></div>
+        <div class="ps-skeleton w-50"></div>
+      </div>
+      <table *ngIf="!loader" class="table table-striped table-hover align-middle ps-table">
+        <thead>
+          <tr>
+            <th scope="col">#Id</th>
+            <th scope="col">Equipe contre</th>
+            <th scope="col">Arbitre</th>
+            <th scope="col">Date</th>
+            <th scope="col" class="text-end">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor = 'let us of readDataM; index as i'>
+            <td scope="row">{{i+1}}</td>
+            <td class="fw-semibold">{{getRes(us.id_equip1)}} VS {{getRes(us.id_equip2)}}</td>
+            <!--<td>{{us.score_equip1}} - {{us.score_equip2}}</td> -->
+            <td>{{us.arbitre}}</td>
+            <td>{{formatDate(us.date)}}</td>
+            <td class="text-end text-nowrap"><!-- Button trigger modal -->
+              <button type="button" (click)="setData(us)" class="btn btn-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                <i class="bi bi-pencil" aria-hidden="true"></i> Modifier
+              </button>
+              <button type="button" (click)="Delete(us.id)" class="btn btn-danger btn-sm ms-2">
+                <i class="bi bi-trash" aria-hidden="true"></i> Supprimer
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="text-center text-secondary py-5 mb-0" *ngIf="!loader && readDataM?.length === 0">Aucun match prévu.</p>
+    </div>
+  </div>
+</div>
+<app-footer></app-footer>

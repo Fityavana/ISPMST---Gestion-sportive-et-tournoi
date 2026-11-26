@@ -1,0 +1,47 @@
+<app-header></app-header>
+
+<div class="container-xl py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+      <div class="card box ps-rise">
+        <div class="card-body p-4 p-md-5">
+          <form #f="ngForm" (ngSubmit)="onSubmit(f)">
+            <h1 class="h3 text-center mb-1">Inscription</h1>
+            <div *ngIf="showAlert" class="alert alert-danger mt-3" role="alert">
+              Informations incorrectes
+            </div>
+            <p class="text-secondary text-center mb-4">Veuillez remplir les champs</p>
+            <div class="form-floating mb-3">
+              <input type="text" [(ngModel)]="username" name="username" class="form-control" id="reg-username" placeholder="Nom d'utilisateur" required>
+              <label for="reg-username">Nom d'utilisateur</label>
+            </div>
+            <div class="form-floating mb-3">
+              <input type="email" [(ngModel)]="email" name="email" class="form-control" id="reg-email" placeholder="E-mail" required>
+              <label for="reg-email">E-mail</label>
+            </div>
+            <div class="form-floating mb-3">
+              <input type="password" [(ngModel)]="password" name="password" class="form-control" id="reg-password" placeholder="Mot de passe" required>
+              <label for="reg-password">Mot de passe</label>
+            </div>
+            <div class="form-floating mb-3">
+              <input type="password" [(ngModel)]="cpassword" name="cpassword" class="form-control" id="reg-cpassword" placeholder="Confirmer votre mot de passe" required>
+              <label for="reg-cpassword">Confirmer votre mot de passe</label>
+            </div>
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-primary btn-lg" [disabled]="!isValidate()">S'inscrire</button>
+            </div>
+            <div class="mt-4 pt-4 border-top">
+              <ul class="social-network list-unstyled d-flex justify-content-center gap-2 mb-0">
+                <li><a href="#" class="icoFacebook ps-social" title="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i><span class="visually-hidden">Facebook</span></a></li>
+                <li><a href="#" class="icoTwitter ps-social" title="Twitter"><i class="bi bi-twitter-x" aria-hidden="true"></i><span class="visually-hidden">Twitter</span></a></li>
+                <li><a href="#" class="icoGoogle ps-social" title="Google"><i class="bi bi-google" aria-hidden="true"></i><span class="visually-hidden">Google</span></a></li>
+              </ul>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

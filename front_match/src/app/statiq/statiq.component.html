@@ -1,0 +1,107 @@
+    <div class="container-fluid px-0">
+        <h2 class="ps-section sub-header mt-0 mb-3">Classement des équipe par pool:</h2>
+        <div class="row g-3 ps-stagger">
+        <ng-container *ngIf="readDataPoolA.length>0">
+            <div class="col-12 col-md-6 col-xl-4">
+                <div class="card h-100">
+                    <h3 class="card-header ps-pool h6 mb-0">Pool <b>A</b></h3>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex align-items-center gap-3" *ngFor="let donnee of appliquerTri(readDataPoolA); index as i">
+                            <span class="ps-rank" [class.ps-rank--1]="i === 0">{{ i + 1 }}</span>
+                            <span class="flex-grow-1">{{ getRes(donnee?.idequipe) }} </span>
+                            <b>{{ donnee.point }}  </b>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div *ngIf="readDataPoolB.length>0" class="col-12 col-md-6 col-xl-4">
+                <div class="card h-100">
+                    <h3 class="card-header ps-pool h6 mb-0">Pool <b>B</b></h3>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex align-items-center gap-3" *ngFor="let donnee of appliquerTri(readDataPoolB); index as i">
+                            <span class="ps-rank" [class.ps-rank--1]="i === 0">{{ i + 1 }}</span>
+                            <span class="flex-grow-1">{{ getRes(donnee?.idequipe) }} </span>
+                            <b>{{ donnee.point }}  </b>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div *ngIf="readDataPoolC.length>0" class="col-12 col-md-6 col-xl-4">
+                <div class="card h-100">
+                    <h3 class="card-header ps-pool h6 mb-0">Pool <b>C</b></h3>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex align-items-center gap-3" *ngFor="let donnee of appliquerTri(readDataPoolC); index as i">
+                            <span class="ps-rank" [class.ps-rank--1]="i === 0">{{ i + 1 }}</span>
+                            <span class="flex-grow-1">{{ getRes(donnee?.idequipe) }} </span>
+                            <b>{{ donnee.point }}  </b>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </ng-container>
+        <ng-container *ngIf="readDataPoolD.length>0">
+            <div class="col-12 col-md-6 col-xl-4">
+                <div class="card h-100">
+                    <h3 class="card-header ps-pool h6 mb-0">Pool <b>D</b></h3>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex align-items-center gap-3" *ngFor="let donnee of appliquerTri(readDataPoolD); index as i">
+                            <span class="ps-rank" [class.ps-rank--1]="i === 0">{{ i + 1 }}</span>
+                            <span class="flex-grow-1">{{ getRes(donnee?.idequipe) }} </span>
+                            <b>{{ donnee.point }}  </b>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div *ngIf="readDataPoolE.length>0" class="col-12 col-md-6 col-xl-4">
+                <div class="card h-100">
+                    <h3 class="card-header ps-pool h6 mb-0">Pool <b>E</b></h3>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex align-items-center gap-3" *ngFor="let donnee of appliquerTri(readDataPoolE); index as i">
+                            <span class="ps-rank" [class.ps-rank--1]="i === 0">{{ i + 1 }}</span>
+                            <span class="flex-grow-1">{{ getRes(donnee?.idequipe) }} </span>
+                            <b>{{ donnee.point }}  </b>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div *ngIf="readDataPoolF.length>0" class="col-12 col-md-6 col-xl-4">
+                <div class="card h-100">
+                    <h3 class="card-header ps-pool h6 mb-0">Pool <b>F</b></h3>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex align-items-center gap-3" *ngFor="let donnee of appliquerTri(readDataPoolF); index as i">
+                            <span class="ps-rank" [class.ps-rank--1]="i === 0">{{ i + 1 }}</span>
+                            <span class="flex-grow-1">{{ getRes(donnee?.idequipe) }} </span>
+                            <b>{{ donnee.point }}  </b>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </ng-container>
+        <ng-container *ngIf="readDataPoolG.length>0">
+            <div class="col-12 col-md-6 col-xl-4">
+                <div class="card h-100">
+                    <h3 class="card-header ps-pool h6 mb-0">Pool <b>G</b></h3>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex align-items-center gap-3" *ngFor="let donnee of appliquerTri(readDataPoolG); index as i">
+                            <span class="ps-rank" [class.ps-rank--1]="i === 0">{{ i + 1 }}</span>
+                            <span class="flex-grow-1">{{ getRes(donnee?.idequipe) }} </span>
+                            <b>{{ donnee.point }}  </b>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div *ngIf="readDataPoolH.length>0" class="col-12 col-md-6 col-xl-4">
+                <div class="card h-100">
+                    <h3 class="card-header ps-pool h6 mb-0">Pool <b>H</b></h3>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex align-items-center gap-3" *ngFor="let donnee of appliquerTri(readDataPoolH); index as i">
+                            <span class="ps-rank" [class.ps-rank--1]="i === 0">{{ i + 1 }}</span>
+                            <span class="flex-grow-1">{{ getRes(donnee?.idequipe) }} </span>
+                            <b>{{ donnee.point }}  </b>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </ng-container>
+        </div>
+    </div>

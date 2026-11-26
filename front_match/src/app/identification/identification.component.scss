@@ -1,0 +1,7 @@
+
+.ps-social {
+  display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 50%;
+  color: var(--ps-forest); text-decoration: none; border: 1px solid var(--bs-border-color);
+  transition: background-color .2s, border-color .2s, transform .2s var(--ps-ease);
+}
+.ps-social:hover { background: var(--ps-mint); border-color: var(--ps-mint); color: var(--ps-graphite-900); transform: translateY(-2px); }

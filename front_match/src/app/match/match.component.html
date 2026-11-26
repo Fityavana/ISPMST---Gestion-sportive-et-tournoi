@@ -1,0 +1,60 @@
+<app-header></app-header>
+<div class="container-xl py-4 py-lg-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <h1 class="h3 text-white mb-0">Liste des tournois existants:</h1>
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#CreerTournoiModal">
+      <i class="bi bi-plus-lg" aria-hidden="true"></i> Créer un tournoi
+    </button>
+  </div>
+
+  <div class="row g-4 ps-stagger">
+    <div class="col-12 col-sm-6 col-lg-4" *ngFor = 'let us of liste_tournoi' >
+      <div class="card ps-lift h-100">
+        <div class="card-body d-flex flex-column gap-4">
+          <div class="d-flex align-items-center gap-3">
+            <span class="ps-avatar" aria-hidden="true"><i class="bi bi-trophy-fill"></i></span>
+            <h2 class="h5 mb-0 text-break">
+              <a class="stretched-link text-decoration-none" [routerLink]="['/tournoi', us.id]">{{us.name}}</a>
+            </h2>
+          </div>
+          <div class="d-flex gap-2 mt-auto position-relative" style="z-index: 2">
+            <button type="button" (click)="setData(us)" class="btn btn-secondary btn-sm flex-fill" data-bs-toggle="modal" data-bs-target="#TournoiModal">
+              <i class="bi bi-pencil" aria-hidden="true"></i> Modifier
+            </button>
+            <button type="button" (click)="Delete(us.id)" class="btn btn-danger btn-sm flex-fill">
+              <i class="bi bi-trash" aria-hidden="true"></i> Supprimer
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card ps-rise" *ngIf="!loader && liste_tournoi.length === 0">
+    <div class="card-body text-center text-secondary py-5">
+      <span class="ps-avatar mb-3" aria-hidden="true"><i class="bi bi-trophy"></i></span>
+      <p class="mb-0">Aucun tournoi pour l'instant. Créez le premier avec le bouton « Créer un tournoi ».</p>
+    </div>
+  </div>
+
+  <div class="modal fade" id="TournoiModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModal">Nom du tournoi:</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <label class="form-label fw-semibold" for="tournoi-nom">Nom:</label>
+          <input type="text" id="tournoi-nom" [(ngModel)]="tournoi.name" [ngModelOptions]="{updateOn: 'change'}" name="name" class="form-control" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="resetData()" data-bs-dismiss="modal">Fermer</button>
+          <button type="button" (click)="update()" [disabled]="!isValidated()" class="btn btn-primary">Enregistrer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<app-creer-tournoi [executeFunction]="getAll"></app-creer-tournoi>
+<app-footer></app-footer>

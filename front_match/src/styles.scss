@@ -1,0 +1,262 @@
+/* ==========================================================================
+   ISPMST — design system « Pitch Night »
+   Graphite (coque) · Forêt (structure) · Menthe acide (action) · Blanc cassé (surfaces)
+   Bootstrap 5.3 est chargé avant ce fichier (angular.json) : on pilote le thème par
+   variables CSS Bootstrap, et on n'ajoute du CSS que là où Bootstrap ne suffit pas.
+   ========================================================================== */
+
+:root {
+  --ps-graphite-900: #14181a;
+  --ps-graphite-800: #1d2321;
+  --ps-forest: #17452f;
+  --ps-forest-600: #1f7a4d;
+  --ps-mint: #4dffb0;
+  --ps-mint-300: #8dffcb;
+  --ps-mint-600: #21e08c;
+  --ps-surface: #f7faf8;
+  --ps-ink: #12201a;
+  --ps-radius: .875rem;
+  --ps-shadow: 0 1px 2px rgba(8, 16, 12, .08), 0 10px 28px -14px rgba(8, 16, 12, .55);
+  --ps-ease: cubic-bezier(.2, .7, .2, 1);
+
+  /* Variables Bootstrap 5.3 */
+  --bs-font-sans-serif: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --bs-body-font-family: var(--bs-font-sans-serif);
+  --bs-body-color: var(--ps-ink);
+  --bs-body-color-rgb: 18, 32, 26;
+  --bs-primary: #17452f;       --bs-primary-rgb: 23, 69, 47;
+  --bs-secondary: #5c6b63;     --bs-secondary-rgb: 92, 107, 99;
+  --bs-success: #1f7a4d;       --bs-success-rgb: 31, 122, 77;
+  --bs-info: #4dffb0;          --bs-info-rgb: 77, 255, 176;
+  --bs-link-color: #17452f;    --bs-link-color-rgb: 23, 69, 47;
+  --bs-link-hover-color: #0f2e22; --bs-link-hover-color-rgb: 15, 46, 34;
+  --bs-border-color: #dbe5df;
+  --bs-border-radius: .625rem;
+  --bs-border-radius-lg: var(--ps-radius);
+}
+
+/* ---------- Base ---------- */
+body {
+  min-height: 100vh;
+  color: var(--ps-ink);
+  background-color: var(--ps-graphite-900);
+  background-image:
+    linear-gradient(180deg, rgba(20, 24, 26, .9), rgba(20, 24, 26, .95)),
+    url("assets/img/fond/stand.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, h5, h6 { font-weight: 700; letter-spacing: -.01em; }
+::selection { background: var(--ps-mint); color: var(--ps-graphite-900); }
+
+/* Focus : double anneau (graphite + menthe), lisible sur fond clair comme sur fond sombre */
+a:focus-visible, .btn:focus-visible, .btn-check:focus-visible + .btn {
+  outline: 2px solid var(--ps-graphite-900);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--ps-mint);
+}
+.form-control:focus, .form-select:focus, .form-check-input:focus {
+  border-color: var(--ps-forest-600);
+  box-shadow: 0 0 0 .25rem rgba(77, 255, 176, .55);
+}
+.form-check-input:checked { background-color: var(--ps-forest); border-color: var(--ps-forest); }
+
+/* Page : fondu à l'entrée (opacité seule, pour ne pas casser les modales en position: fixed)
+   + pied de page poussé en bas de l'écran. */
+router-outlet + * {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  animation: ps-fade .3s ease-out backwards;
+}
+router-outlet + * > :last-child { margin-top: auto; }
+
+/* ---------- Boutons ---------- */
+.btn {
+  --bs-btn-border-radius: .625rem;
+  --bs-btn-font-weight: 600;
+  transition: transform .18s var(--ps-ease), box-shadow .18s var(--ps-ease),
+              background-color .18s, border-color .18s, color .18s;
+}
+.btn:hover:not(:disabled):not(.disabled) { transform: translateY(-1px); }
+.btn:active { transform: none; }
+
+.btn-primary {
+  --bs-btn-color: #14181a;        --bs-btn-bg: #4dffb0;        --bs-btn-border-color: #4dffb0;
+  --bs-btn-hover-color: #14181a;  --bs-btn-hover-bg: #8dffcb;  --bs-btn-hover-border-color: #8dffcb;
+  --bs-btn-active-color: #14181a; --bs-btn-active-bg: #21e08c; --bs-btn-active-border-color: #21e08c;
+  --bs-btn-disabled-color: #14181a; --bs-btn-disabled-bg: #4dffb0; --bs-btn-disabled-border-color: #4dffb0;
+  --bs-btn-focus-shadow-rgb: 23, 69, 47;
+}
+.btn-secondary, .btn-outline-primary {
+  --bs-btn-color: #17452f;          --bs-btn-bg: transparent;      --bs-btn-border-color: #17452f;
+  --bs-btn-hover-color: #fff;       --bs-btn-hover-bg: #17452f;    --bs-btn-hover-border-color: #17452f;
+  --bs-btn-active-color: #fff;      --bs-btn-active-bg: #17452f;   --bs-btn-active-border-color: #17452f;
+  --bs-btn-disabled-color: #17452f; --bs-btn-disabled-bg: transparent; --bs-btn-disabled-border-color: #17452f;
+  --bs-btn-focus-shadow-rgb: 23, 69, 47;
+}
+.btn-success {
+  --bs-btn-bg: #17452f;          --bs-btn-border-color: #17452f;
+  --bs-btn-hover-bg: #1f7a4d;    --bs-btn-hover-border-color: #1f7a4d;
+  --bs-btn-active-bg: #0f2e22;   --bs-btn-active-border-color: #0f2e22;
+  --bs-btn-disabled-bg: #17452f; --bs-btn-disabled-border-color: #17452f;
+}
+.btn-close { transition: opacity .2s, transform .2s var(--ps-ease); }
+.btn-close:hover { transform: rotate(90deg); }
+
+/* ---------- Surfaces ---------- */
+.card {
+  --bs-card-bg: var(--ps-surface);
+  --bs-card-border-color: rgba(20, 24, 26, .08);
+  --bs-card-border-radius: var(--ps-radius);
+  --bs-card-inner-border-radius: var(--ps-radius);
+  box-shadow: var(--ps-shadow);
+  transition: transform .22s var(--ps-ease), box-shadow .22s var(--ps-ease);
+}
+.card.ps-lift:hover { transform: translateY(-3px); box-shadow: 0 18px 34px -16px rgba(0, 0, 0, .7); }
+.card > .table-responsive { border-radius: var(--ps-radius); }
+
+.badge { --bs-badge-border-radius: 999px; --bs-badge-font-weight: 600; }
+
+/* ---------- Tableaux ---------- */
+.ps-table {
+  --bs-table-bg: transparent;
+  --bs-table-striped-bg: rgba(23, 69, 47, .05);
+  --bs-table-hover-bg: rgba(77, 255, 176, .2);
+  --bs-table-hover-color: var(--ps-ink);
+  margin-bottom: 0;
+}
+.ps-table > thead {
+  --bs-table-bg: var(--ps-graphite-800);
+  --bs-table-color: #fff;
+  --bs-table-border-color: var(--ps-graphite-800);
+  font-size: .75rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ps-table > :not(caption) > * > * { padding: .8rem 1rem; }
+
+/* ---------- Modales ---------- */
+.modal {
+  --bs-modal-bg: var(--ps-surface);
+  --bs-modal-border-radius: 1rem;
+  --bs-modal-border-width: 0;
+  --bs-modal-header-border-width: 0;
+  --bs-modal-footer-border-color: var(--bs-border-color);
+}
+.modal-header { background: var(--ps-graphite-900); color: #fff; box-shadow: inset 0 -3px 0 var(--ps-mint); }
+.modal-header .btn-close { filter: invert(1) grayscale(100%) brightness(200%); }
+.modal.fade .modal-dialog { transform: translateY(16px) scale(.98); transition: transform .25s var(--ps-ease); }
+.modal.show .modal-dialog { transform: none; }
+
+/* ---------- Onglets ---------- */
+.nav-tabs {
+  --bs-nav-tabs-link-active-color: var(--ps-forest);
+  --bs-nav-tabs-link-active-bg: transparent;
+  --bs-nav-tabs-link-active-border-color: transparent transparent var(--ps-mint-600);
+  --bs-nav-link-color: var(--bs-secondary);
+  --bs-nav-link-hover-color: var(--ps-forest);
+  --bs-nav-tabs-border-color: var(--bs-border-color);
+  font-weight: 600;
+}
+.nav-tabs .nav-link { border-width: 0 0 3px; border-radius: 0; }
+.nav-pills.ps-pills {
+  --bs-nav-link-color: rgba(255, 255, 255, .78);
+  --bs-nav-link-hover-color: #fff;
+  --bs-nav-pills-link-active-color: var(--ps-graphite-900);
+  --bs-nav-pills-link-active-bg: var(--ps-mint);
+  --bs-nav-pills-border-radius: .625rem;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: .25rem;
+  padding: .25rem;
+  border-radius: .875rem;
+  background: rgba(255, 255, 255, .08);
+  font-weight: 600;
+}
+
+/* ---------- Composants maison (réutilisés dans plusieurs pages) ---------- */
+.ps-hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(900px 360px at 88% -10%, rgba(77, 255, 176, .2), transparent 60%),
+    linear-gradient(135deg, #14181a 0%, #0f2e22 62%, #17452f 135%);
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+.ps-hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .06;
+  background: repeating-linear-gradient(90deg, #fff 0 2px, transparent 2px 96px);
+}
+.ps-hero > * { position: relative; z-index: 1; }
+
+.ps-section {
+  display: flex; align-items: center; gap: .6rem;
+  margin: 1.5rem 0 .25rem; color: #fff; font-size: 1.05rem;
+}
+.ps-section::before { content: ""; width: 4px; height: 1.1em; border-radius: 2px; background: var(--ps-mint); }
+
+.ps-avatar {
+  flex: none; display: inline-grid; place-items: center;
+  width: 48px; height: 48px; border-radius: 50%; font-size: 1.25rem;
+  color: var(--ps-mint); background: linear-gradient(135deg, var(--ps-forest), var(--ps-forest-600));
+}
+.ps-rank {
+  display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem;
+  border-radius: 50%; font-size: .8rem; font-weight: 700; background: rgba(23, 69, 47, .08);
+}
+.ps-rank--1 { background: var(--ps-mint); color: var(--ps-graphite-900); }
+.ps-rank--2, .ps-rank--3 { background: rgba(23, 69, 47, .18); }
+
+.ps-team { font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.ps-vs { font-weight: 800; font-size: .8rem; letter-spacing: .12em; color: var(--bs-secondary); }
+.ps-score { min-width: 2.25rem; font-size: 1.1rem; }
+.ps-score:empty { display: none; }
+
+.ps-skeleton {
+  height: 1rem; border-radius: .5rem; background-size: 400% 100%;
+  background-image: linear-gradient(90deg, rgba(23, 69, 47, .08) 25%, rgba(23, 69, 47, .17) 37%, rgba(23, 69, 47, .08) 63%);
+  animation: ps-shimmer 1.4s ease infinite;
+}
+
+/* ---------- Animations ---------- */
+@keyframes ps-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ps-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes ps-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+.ps-rise { animation: ps-rise .5s var(--ps-ease) backwards; }
+.ps-stagger > * { animation: ps-rise .45s var(--ps-ease) backwards; }
+.ps-stagger > :nth-child(2) { animation-delay: .05s; }
+.ps-stagger > :nth-child(3) { animation-delay: .1s; }
+.ps-stagger > :nth-child(4) { animation-delay: .15s; }
+.ps-stagger > :nth-child(5) { animation-delay: .2s; }
+.ps-stagger > :nth-child(6) { animation-delay: .25s; }
+.ps-stagger > :nth-child(7) { animation-delay: .3s; }
+.ps-stagger > :nth-child(n+8) { animation-delay: .35s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* ---------- SweetAlert2 (aux couleurs du thème, sans toucher à Dialogue.ts) ---------- */
+div.swal2-container .swal2-popup { border-radius: 1rem; font-family: var(--bs-font-sans-serif); }
+div.swal2-container .swal2-title { font-size: 1.35rem; color: var(--ps-ink); }
+div.swal2-container .swal2-styled.swal2-confirm {
+  background-color: var(--ps-mint); color: var(--ps-graphite-900);
+  border-radius: .625rem; font-weight: 600;
+}
+div.swal2-container .swal2-styled.swal2-confirm:hover { background-color: var(--ps-mint-300); }
+div.swal2-container .swal2-styled:focus { box-shadow: 0 0 0 4px var(--ps-mint); }
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--ps-forest-600); border-radius: 999px; }
+::-webkit-scrollbar-track { background: transparent; }

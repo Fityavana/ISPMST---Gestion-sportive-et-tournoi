@@ -1,0 +1,10 @@
+:host { display: block; }
+
+.ps-pool {
+  padding: .75rem 1rem;
+  color: #fff;
+  background: linear-gradient(135deg, var(--ps-graphite-800), var(--ps-forest));
+  border-bottom: 0;
+}
+.ps-pool b { color: var(--ps-mint); }
+.list-group-item { background: transparent; }

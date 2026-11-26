@@ -1,0 +1,90 @@
+<div class="modal fade" id="CreerTournoiModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Créer un tournoi:</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-4">
+                    <div class="col-12 col-lg-6">
+                        <h4 class="h5 mb-3">Liste d'Equipes</h4>
+                        <ul class="nav nav-tabs" role="tablist">
+                            <li class="nav-item" role="presentation"><a class="nav-link active" role="tab" data-bs-toggle="tab" href="#tab-1">pre-Selectionee</a></li>
+                            <li class="nav-item" role="presentation"><a class="nav-link" role="tab" data-bs-toggle="tab" href="#tab-2">participant({{tournoi.liste_equipe.length}})</a></li>
+                        </ul>
+                        <div class="tab-content sect-one">
+                            <div class="tab-pane fade show active" role="tabpanel" id="tab-1">
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item d-flex justify-content-between align-items-center" *ngFor = 'let us of equipes; index as i'><span>{{us.name}}</span><button type="button" (click)="add(us)" class=" btn btn-sm btn-success">Ajouter</button></li>
+                                </ul>
+                                <p class="text-center text-secondary py-4 mb-0" *ngIf="equipes.length === 0">Aucune équipe à ajouter.</p>
+                            </div>
+
+                            <div class="tab-pane fade" role="tabpanel" id="tab-2">
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item d-flex justify-content-between align-items-center" *ngFor = 'let us of tournoi.liste_equipe; index as i'><span>{{us.name}}</span><button type="button" (click)="delete(us)" class=" btn btn-sm btn-danger">Annuler</button></li>
+                                </ul>
+                                <p class="text-center text-secondary py-4 mb-0" *ngIf="tournoi.liste_equipe.length === 0">Aucune équipe sélectionnée.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-lg-6">
+                        <form class="p-0 p-xl-0">
+                            <h4 class="h5 mb-3">Configuration</h4>
+                            <div class="mb-3">
+                                <label class="form-label" for="tournoi-name">Nom du tournoi</label>
+                                <input [(ngModel)]="tournoi.name" name="name" id="tournoi-name" class="form-control" type="text">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label" for="tournoi-week">Début du tournois dans combien de semaine</label>
+                                <input [(ngModel)]="tournoi.week" name="datedebut" id="tournoi-week" class="form-control" type="number">
+                            </div>
+                            <div class="mb-3">
+                                <div class="dropdown" [class.show]="isDropdownOpen">
+                                    <button class="btn btn-secondary dropdown-toggle" (click)="generateOptions(tournoi.liste_equipe.length)" type="button" id="dropdownMenuButton2" (click)="toggleDropdown()" aria-expanded="false">
+                                        Nombre de Pool: {{nbr_pool}}
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-dark" [class.show]="isDropdownOpen" aria-labelledby="dropdownMenuButton2">
+                                        <li *ngFor="let option of dropdownOptions">
+                                            <a class="dropdown-item" (click)="selectOption(option)">{{ option }}</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <fieldset class="mb-3">
+                                <legend class="form-label fs-6">Les jours de matchs</legend>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <input type="checkbox" class="btn-check" id="jour-0" name="lundi" [(ngModel)]="jours[0]" autocomplete="off" />
+                                    <label class="btn btn-outline-primary" for="jour-0">Lun</label>
+                                    <input type="checkbox" class="btn-check" id="jour-1" name="mardi" [(ngModel)]="jours[1]" autocomplete="off" />
+                                    <label class="btn btn-outline-primary" for="jour-1">Mar</label>
+                                    <input type="checkbox" class="btn-check" id="jour-2" name="mercredi" [(ngModel)]="jours[2]" autocomplete="off" />
+                                    <label class="btn btn-outline-primary" for="jour-2">Mer</label>
+                                    <input type="checkbox" class="btn-check" id="jour-3" name="jeudi" [(ngModel)]="jours[3]" autocomplete="off" />
+                                    <label class="btn btn-outline-primary" for="jour-3">Jeu</label>
+                                    <input type="checkbox" class="btn-check" id="jour-4" name="vendredi" [(ngModel)]="jours[4]" autocomplete="off" />
+                                    <label class="btn btn-outline-primary" for="jour-4">Ven</label>
+                                    <input type="checkbox" class="btn-check" id="jour-5" name="samedi" [(ngModel)]="jours[5]" autocomplete="off" />
+                                    <label class="btn btn-outline-primary" for="jour-5">Sam</label>
+                                    <input type="checkbox" class="btn-check" id="jour-6" name="dimanche" [(ngModel)]="jours[6]" autocomplete="off" />
+                                    <label class="btn btn-outline-primary" for="jour-6">Dim</label>
+                                </div>
+                            </fieldset>
+                        </form>
+                        <div class="alert alert-info small mb-0 d-flex gap-2" role="note">
+                            <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+                            <b>NB:Pour un simple matche veuillez sélectionner 2 équipes, pour une grande tournois sélectionnés 32 équipes et pour une petite tournois veuillez sélectionner  16 ou  8 ou 4 équipes </b>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                <button type="button"  class="btn btn-primary" (click)="onSubmit()">Créer le tournoi</button>
+            </div>
+        </div>
+    </div>
+</div>

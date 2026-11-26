@@ -1,0 +1,44 @@
+<app-header></app-header>
+
+<div class="container-xl py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+      <div class="card ps-rise">
+        <div class="card-body p-4 p-md-5">
+          <form #f="ngForm" (ngSubmit)="onSubmit(f)" class="box">
+            <h1 class="h3 text-center mb-1">Se connecter</h1>
+            <div *ngIf="showAlert" class="alert alert-danger mt-3" role="alert">
+              Mot de passe et username incorrect
+            </div>
+            <p *ngIf="!showAlert" class="text-center text-secondary mb-4">
+              Veuillez entrer votre identifiant et votre mot de passe
+            </p>
+            <div class="form-floating mb-3">
+              <input type="text" [(ngModel)]="username" name="username" class="form-control" id="login-username" placeholder="Username" required>
+              <label for="login-username">Username</label>
+            </div>
+            <div class="form-floating mb-3">
+              <input type="password" [(ngModel)]="password" name="password" class="form-control" id="login-password" placeholder="Password" required>
+              <label for="login-password">Password</label>
+            </div>
+            <div *ngIf="loader" class="spinner-grow text-primary mb-3 d-block mx-auto" role="status">
+              <span class="visually-hidden">Loading...</span>
+            </div>
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-primary btn-lg">Login</button>
+            </div>
+            <div class="col-md-12 mt-4 pt-4 border-top">
+              <ul class="social-network social-circle list-unstyled d-flex justify-content-center gap-2 mb-0">
+                <li><a href="#" class="icoFacebook ps-social" title="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i><span class="visually-hidden">Facebook</span></a></li>
+                <li><a href="#" class="icoTwitter ps-social" title="Twitter"><i class="bi bi-twitter-x" aria-hidden="true"></i><span class="visually-hidden">Twitter</span></a></li>
+                <li><a href="#" class="icoGoogle ps-social" title="Google +"><i class="bi bi-google" aria-hidden="true"></i><span class="visually-hidden">Google +</span></a></li>
+              </ul>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

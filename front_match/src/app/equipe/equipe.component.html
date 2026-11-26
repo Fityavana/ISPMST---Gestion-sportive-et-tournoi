@@ -1,0 +1,58 @@
+<app-header></app-header>
+<div class="container-xl py-4 py-lg-5">
+  <h1 class="h3 text-white mb-4"><b>Insciption des equipes:</b></h1>
+  <div class="card mb-5 ps-rise" ng-app="sample">
+    <div class="card-body p-4">
+      <form class="form-horizontal" name="registerForm">
+        <div class="row mb-3">
+          <label class="col-md-3 col-form-label" for="nom">Nom:</label>
+          <div class="col-md-6">
+            <input id="nom" type="text" class="form-control" name="nomE" ng-model="text" />
+          </div>
+        </div>
+        <div class="row mb-3">
+          <label class="col-md-3 col-form-label" for="cat">Catégorie:</label>
+          <div class="col-md-6">
+            <input id="cat" type="text" class="form-control" name="cteg" ng-model="text" />
+          </div>
+        </div>
+        <div class="row mb-4">
+          <label class="col-md-3 col-form-label" for="nbrj">Nombre de joueurs:(5-30)</label>
+          <div class="col-md-6">
+            <input id="nbrj" type="number" class="form-control" name="nbrj" ng-model="number" min="5" max="30" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-9 offset-md-3">
+            <input type="submit" class="btn btn-primary" value="Inscrire" [disabled]="hiso" (click)="inscrire()" />
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <h2 class="h4 text-white mb-3"><b>Liste des équipes inscrit:</b></h2>
+  <div class="card ps-rise">
+    <div class="table-responsive">
+      <table class="table table-striped table-hover ps-table">
+        <thead>
+          <tr>
+            <th scope="col">#Id</th>
+            <th scope="col">Nom</th>
+            <th scope="col">Catégorie</th>
+            <th scope="col">Nombre de joueurs</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>IGGLIA 1</td>
+            <td>E</td>
+            <td>9</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<app-footer></app-footer>
