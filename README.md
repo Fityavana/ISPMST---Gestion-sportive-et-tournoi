@@ -77,6 +77,7 @@ Les points forts du projet sont la génération de rencontres, la gestion des ph
 - Les contrôles de création, de modification et de suppression sont affichés uniquement aux utilisateurs connectés.
 - Les détails des matchs restent consultables, mais leurs champs de score sont en lecture seule pour les visiteurs.
 - L'accès direct à la page de création de tournoi est protégé par la garde d'authentification Angular.
+- La page Profil présente les informations du compte administrateur dans une carte responsive, avec ses initiales et les actions de modification et de déconnexion.
 
 ### Tournois
 
