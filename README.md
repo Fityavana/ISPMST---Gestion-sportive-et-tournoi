@@ -69,6 +69,7 @@ Les points forts du projet sont la génération de rencontres, la gestion des ph
 - La page d'accueil présente un terrain de football en perspective CSS et un ballon SVG ombré.
 - Anime.js est chargé à la demande sur cette page pour animer l'arrivée du contenu et le ballon.
 - Les animations sont désactivées lorsque la préférence système `prefers-reduced-motion` est active.
+- Le pied de page passe d'une colonne sur mobile à deux colonnes sur petit écran et trois colonnes sur grand écran, avec des liens et icônes sociales adaptés au tactile.
 
 ### Consultation et actions authentifiées
 
