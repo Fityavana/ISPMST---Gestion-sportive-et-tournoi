@@ -28,14 +28,14 @@
           <tr>
             <th scope="col" class="col-2">#</th>
             <th scope="col" class="col-6">Nom</th>
-            <th scope="col" class="col-4 text-end">Action</th>
+            <th *ngIf="authService.isAuthenticated()" scope="col" class="col-4 text-end">Action</th>
           </tr>
         </thead>
         <tbody>
           <tr *ngFor="let us of readData; index as i">
             <th class="col-2" scope="row">{{ i + 1 }}</th>
             <td class="col-6 fw-semibold">{{ us.name }}</td>
-            <td class="col-4">
+            <td *ngIf="authService.isAuthenticated()" class="col-4">
               <div class="d-flex justify-content-end gap-2">
                 <button type="button" (click)="setData(us)" class="btn btn-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#exampleModal">
                   <i class="bi bi-pencil" aria-hidden="true"></i> Modifier
@@ -53,7 +53,7 @@
   </div>
 
   <!-- Modal -->
-  <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div *ngIf="authService.isAuthenticated()" class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">

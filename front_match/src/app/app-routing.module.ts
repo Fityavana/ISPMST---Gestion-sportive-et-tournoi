@@ -32,7 +32,7 @@ const routes: Routes = [
   {path:'statiq',component:StatiqComponent},
   {path:'matches',component:MatchComponent},
   {path:'creer-match',component:StatistiqueGeneraleComponent},
-  {path:'creer-tournoi',component:CreerTournoiComponent},
+  {path:'creer-tournoi',component:CreerTournoiComponent,canActivate:[AuthGuard]},
   {path: 'register', component: RegistrationComponent, canActivate: [ AuthGuard ]},
   {path:'profile',component:ProfileComponent, canActivate: [ AuthGuard ]},
   {path:'', component: AcceuilComponent},

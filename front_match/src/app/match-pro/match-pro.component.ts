@@ -21,7 +21,7 @@ export class MatchProComponent implements OnInit {
   }
   loader:boolean=true;
 
-  constructor(private D: Dialogue  ) { }
+  constructor(public authService: AuthService, private D: Dialogue  ) { }
   readDataM:any;
   readDataEq:any;
   
@@ -116,7 +116,7 @@ export class MatchProComponent implements OnInit {
   };
   getRes(key:number){
     let equip = this.readDataEq?.filter((val:any)=>val.id==key);
-    return equip?equip[0].name:"";
+    return equip?.[0]?.name ?? "";
   }
   async getEquip(){
     this.resetData();

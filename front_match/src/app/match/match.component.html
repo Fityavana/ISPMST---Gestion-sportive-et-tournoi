@@ -2,9 +2,12 @@
 <div class="container-xl py-4 py-lg-5">
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
     <h1 class="h3 text-white mb-0">Liste des tournois existants:</h1>
-    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#CreerTournoiModal">
+    <button *ngIf="authService.isAuthenticated()" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#CreerTournoiModal">
       <i class="bi bi-plus-lg" aria-hidden="true"></i> Créer un tournoi
     </button>
+    <a *ngIf="!authService.isAuthenticated()" class="btn btn-outline-primary" routerLink="/identification">
+      Connexion pour organiser
+    </a>
   </div>
 
   <div class="row g-4 ps-stagger">
@@ -17,7 +20,7 @@
               <a class="stretched-link text-decoration-none" [routerLink]="['/tournoi', us.id]">{{us.name}}</a>
             </h2>
           </div>
-          <div class="d-flex gap-2 mt-auto position-relative" style="z-index: 2">
+          <div *ngIf="authService.isAuthenticated()" class="d-flex gap-2 mt-auto position-relative" style="z-index: 2">
             <button type="button" (click)="setData(us)" class="btn btn-secondary btn-sm flex-fill" data-bs-toggle="modal" data-bs-target="#TournoiModal">
               <i class="bi bi-pencil" aria-hidden="true"></i> Modifier
             </button>
@@ -33,11 +36,12 @@
   <div class="card ps-rise" *ngIf="!loader && liste_tournoi.length === 0">
     <div class="card-body text-center text-secondary py-5">
       <span class="ps-avatar mb-3" aria-hidden="true"><i class="bi bi-trophy"></i></span>
-      <p class="mb-0">Aucun tournoi pour l'instant. Créez le premier avec le bouton « Créer un tournoi ».</p>
+      <p class="mb-0" *ngIf="authService.isAuthenticated()">Aucun tournoi pour l'instant. Créez le premier avec le bouton « Créer un tournoi ».</p>
+      <p class="mb-0" *ngIf="!authService.isAuthenticated()">Aucun tournoi pour l'instant.</p>
     </div>
   </div>
 
-  <div class="modal fade" id="TournoiModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div *ngIf="authService.isAuthenticated()" class="modal fade" id="TournoiModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
@@ -56,5 +60,5 @@
     </div>
   </div>
 </div>
-<app-creer-tournoi [executeFunction]="getAll"></app-creer-tournoi>
+<app-creer-tournoi *ngIf="authService.isAuthenticated()" [executeFunction]="getAll"></app-creer-tournoi>
 <app-footer></app-footer>

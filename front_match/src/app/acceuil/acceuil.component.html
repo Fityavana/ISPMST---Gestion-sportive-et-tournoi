@@ -8,8 +8,11 @@
         <h1>Le terrain est à vous.<br><span>À vous de jouer.</span></h1>
         <p class="home-hero__copy">Planifiez vos matchs, réunissez vos équipes et faites vivre vos tournois. Toute votre saison de football, au même endroit.</p>
         <div class="home-hero__actions">
-          <a class="btn btn-primary btn-lg" routerLink="/creer-tournoi">
+          <a *ngIf="authService.isAuthenticated()" class="btn btn-primary btn-lg" routerLink="/creer-tournoi">
             Créer un tournoi <i class="bi bi-arrow-up-right ms-2" aria-hidden="true"></i>
+          </a>
+          <a *ngIf="!authService.isAuthenticated()" class="btn btn-primary btn-lg" routerLink="/identification">
+            Connexion pour organiser <i class="bi bi-arrow-up-right ms-2" aria-hidden="true"></i>
           </a>
           <a class="home-hero__secondary" routerLink="/matches">
             Explorer les matchs <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
@@ -23,13 +26,50 @@
 
       <div class="home-hero__visual" aria-hidden="true">
         <div class="home-pitch">
+          <span class="home-pitch__outline"></span>
           <span class="home-pitch__halfway"></span>
           <span class="home-pitch__circle"></span>
-          <span class="home-pitch__box home-pitch__box--top"></span>
-          <span class="home-pitch__box home-pitch__box--bottom"></span>
+          <span class="home-pitch__box home-pitch__box--left"></span>
+          <span class="home-pitch__box home-pitch__box--right"></span>
+          <span class="home-pitch__goal-area home-pitch__goal-area--left"></span>
+          <span class="home-pitch__goal-area home-pitch__goal-area--right"></span>
           <span class="home-pitch__spot"></span>
         </div>
-        <div class="home-hero__ball"><span></span></div>
+        <div class="home-hero__ball">
+          <svg class="home-hero__ball-art" viewBox="0 0 240 240" role="presentation">
+            <defs>
+              <radialGradient id="soccer-ball-shell" cx="34%" cy="24%" r="76%">
+                <stop offset="0" stop-color="#fff" />
+                <stop offset=".58" stop-color="#f0f4ee" />
+                <stop offset=".86" stop-color="#c5d0c8" />
+                <stop offset="1" stop-color="#78877d" />
+              </radialGradient>
+              <radialGradient id="soccer-ball-gloss" cx="30%" cy="21%" r="58%">
+                <stop offset="0" stop-color="#fff" stop-opacity=".85" />
+                <stop offset="1" stop-color="#fff" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="soccer-ball-panel" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#354138" />
+                <stop offset="1" stop-color="#111813" />
+              </linearGradient>
+              <clipPath id="soccer-ball-clip">
+                <circle cx="120" cy="120" r="110" />
+              </clipPath>
+              <path id="soccer-ball-pentagon" d="M0-19 18.1-5.9 11.2 15.4-11.2 15.4-18.1-5.9Z" />
+            </defs>
+            <circle cx="120" cy="120" r="110" fill="url(#soccer-ball-shell)" />
+            <g clip-path="url(#soccer-ball-clip)" fill="url(#soccer-ball-panel)" stroke="#f3f6f2" stroke-linejoin="round" stroke-width="2.5">
+              <use href="#soccer-ball-pentagon" transform="translate(120 120) scale(1.25)" />
+              <use href="#soccer-ball-pentagon" transform="translate(120 49) rotate(180)" />
+              <use href="#soccer-ball-pentagon" transform="translate(187.6 98) rotate(252)" />
+              <use href="#soccer-ball-pentagon" transform="translate(161.7 178) rotate(324)" />
+              <use href="#soccer-ball-pentagon" transform="translate(78.3 178) rotate(36)" />
+              <use href="#soccer-ball-pentagon" transform="translate(52.4 98) rotate(108)" />
+            </g>
+            <circle cx="120" cy="120" r="110" fill="url(#soccer-ball-gloss)" />
+            <circle cx="120" cy="120" r="108" fill="none" stroke="#fff" stroke-opacity=".68" stroke-width="2" />
+          </svg>
+        </div>
         <div class="home-hero__visual-label">
           <span class="home-hero__visual-icon"><i class="bi bi-trophy-fill"></i></span>
           <span><strong>Le coup d’envoi</strong><small>de votre prochaine saison</small></span>
@@ -96,7 +136,8 @@
               <span class="home-detail-card__kicker">À VOUS LA COUPE</span>
               <h3 class="h5 mb-3">Créez votre propre tournoi</h3>
               <p class="mb-3">Vous avez toujours rêvé d'organiser un tournoi entre amis ou dans votre quartier? Avec ISPMST, ce rêve devient réalité. Notre interface conviviale vous permet de créer et de personnaliser votre propre tournoi en quelques clics. Choisissez le format, invitez les équipes, planifiez les matches, et suivez les résultats en direct. Qu'il s'agisse d'un tournoi amical entre voisins ou d'une compétition plus sérieuse, la gestion est entre vos mains.</p>
-              <a class="home-detail-card__link" routerLink="/creer-tournoi">Créer un tournoi <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+              <a *ngIf="authService.isAuthenticated()" class="home-detail-card__link" routerLink="/creer-tournoi">Créer un tournoi <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+              <a *ngIf="!authService.isAuthenticated()" class="home-detail-card__link" routerLink="/identification">Connexion pour organiser <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
             </div>
           </article>
           <article class="card home-detail-card home-detail-card--compact flex-fill">

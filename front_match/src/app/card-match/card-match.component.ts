@@ -4,6 +4,7 @@ import { NgForm } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { Dialogue } from '../services/Dialogue';
 import { ActivatedRoute, ParamMap } from '@angular/router';
+import { AuthService } from '../services/auth.service';
 
 @Component({
   selector: 'app-card-match',
@@ -40,7 +41,7 @@ export class CardMatchComponent {
   }
 
   date:string=new Date().toDateString()
-  constructor( public D:Dialogue, private route: ActivatedRoute, ){this.id = this.route.snapshot.paramMap.get('id')||'';}
+  constructor(public authService: AuthService, public D:Dialogue, private route: ActivatedRoute, ){this.id = this.route.snapshot.paramMap.get('id')||'';}
 
   ngOnInit(): void{
     this.loader=true

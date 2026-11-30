@@ -1,7 +1,7 @@
 <app-header></app-header>
 <div class="container-xl py-4 py-lg-5">
   <h1 class="h3 text-white mb-4"><b>Insciption des equipes:</b></h1>
-  <div class="card mb-5 ps-rise" ng-app="sample">
+  <div *ngIf="authService.isAuthenticated()" class="card mb-5 ps-rise" ng-app="sample">
     <div class="card-body p-4">
       <form class="form-horizontal" name="registerForm">
         <div class="row mb-3">

@@ -14,7 +14,7 @@
     <ul class="ps-menu list-unstyled mb-0 ms-lg-auto">
       <li class="navlink"><a class="ps-link" routerLink="" routerLinkActive="is-active" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{exact: true}">Accueil</a></li>
       <li *ngIf="authService.isAuthenticated()" class="navlink"><a class="ps-link" routerLink="/resulta" routerLinkActive="is-active" ariaCurrentWhenActive="page">Équipes</a></li>
-      <li *ngIf="authService.isAuthenticated()" class="navlink"><a class="ps-link" routerLink="/matches" routerLinkActive="is-active" ariaCurrentWhenActive="page">Match</a></li>
+      <li class="navlink"><a class="ps-link" routerLink="/matches" routerLinkActive="is-active" ariaCurrentWhenActive="page">Match</a></li>
       <li *ngIf="authService.isAuthenticated()" class="navlink"><a class="ps-link" routerLink="/register" routerLinkActive="is-active" ariaCurrentWhenActive="page">S'inscrire</a></li>
       <li *ngIf="!authService.isAuthenticated()" class="navlink nav-lgoin"><a class="btn btn-primary btn-sm" routerLink="/identification">Connexion</a></li>
       <li *ngIf="authService.isAuthenticated()" class="navlink nav-lgoin"><a class="btn btn-primary btn-sm" routerLink="/profile">Profil</a></li>

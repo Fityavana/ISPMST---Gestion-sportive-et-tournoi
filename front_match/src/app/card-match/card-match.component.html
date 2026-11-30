@@ -111,28 +111,28 @@
         </div>
         <div class="row align-items-start g-2 mt-1">
           <div class="col-5">
-            <input class="form-control form-control-lg text-center mb-2" type="number" [(ngModel)]="match.score_equip1" placeholder="score" min="0"/>
-            <input class="form-control text-center" *ngIf="scoreV()" type="number" [(ngModel)]="match.point1" placeholder="tire au but" min="0" />
+            <input class="form-control form-control-lg text-center mb-2" type="number" [(ngModel)]="match.score_equip1" [readonly]="!authService.isAuthenticated()" placeholder="score" min="0"/>
+            <input class="form-control text-center" *ngIf="scoreV()" type="number" [(ngModel)]="match.point1" [readonly]="!authService.isAuthenticated()" placeholder="tire au but" min="0" />
           </div>
           <div class="col-2 d-flex flex-column align-items-center gap-2 pt-2">
             <span class="badge text-bg-secondary">Score</span>
             <span class="badge text-bg-secondary" *ngIf="scoreV()">Tire au but</span>
           </div>
           <div class="col-5">
-            <input class="form-control form-control-lg text-center mb-2" type="number" [(ngModel)]="match.score_equip2" placeholder="score" min="0"/>
-            <input class="form-control text-center" *ngIf="scoreV()" type="number" [(ngModel)]="match.point2" placeholder="tire au but" min="0"/>
+            <input class="form-control form-control-lg text-center mb-2" type="number" [(ngModel)]="match.score_equip2" [readonly]="!authService.isAuthenticated()" placeholder="score" min="0"/>
+            <input class="form-control text-center" *ngIf="scoreV()" type="number" [(ngModel)]="match.point2" [readonly]="!authService.isAuthenticated()" placeholder="tire au but" min="0"/>
           </div>
         </div>
         <div class="text-start mt-4">
           <label class="form-label fw-semibold" for="match-arbitre">Arbitre</label>
-          <input type="text" id="match-arbitre" class="form-control mb-3" name="arbitre" placeholder="Entrer un arbitre" [(ngModel)]="match.arbitre" />
+          <input type="text" id="match-arbitre" class="form-control mb-3" name="arbitre" placeholder="Entrer un arbitre" [(ngModel)]="match.arbitre" [readonly]="!authService.isAuthenticated()" />
           <label class="form-label fw-semibold" for="match-date">Date</label>
           <input type="date" id="match-date" class="form-control" name="date" placeholder="Entrer une date pour valider le match" value="{{match.date}}" disabled/>
         </div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
-        <button type="button" class="btn btn-primary" (click)="update()">Enregistrer</button>
+        <button *ngIf="authService.isAuthenticated()" type="button" class="btn btn-primary" (click)="update()">Enregistrer</button>
       </div>
     </div>
   </div>

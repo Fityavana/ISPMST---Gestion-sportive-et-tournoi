@@ -1,4 +1,5 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy } from '@angular/core';
+import { AuthService } from '../services/auth.service';
 
 @Component({
   selector: 'app-acceuil',
@@ -10,7 +11,7 @@ export class AcceuilComponent implements AfterViewInit, OnDestroy {
   private ballAnimation?: { pause: () => void };
   private destroyed = false;
 
-  constructor(private host: ElementRef<HTMLElement>) {}
+  constructor(private host: ElementRef<HTMLElement>, public authService: AuthService) {}
 
   ngAfterViewInit(): void {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

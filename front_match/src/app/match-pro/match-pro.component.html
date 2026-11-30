@@ -16,7 +16,7 @@
             <th scope="col">Equipe contre</th>
             <th scope="col">Arbitre</th>
             <th scope="col">Date</th>
-            <th scope="col" class="text-end">Action</th>
+            <th *ngIf="authService.isAuthenticated()" scope="col" class="text-end">Action</th>
           </tr>
         </thead>
         <tbody>
@@ -26,7 +26,7 @@
             <!--<td>{{us.score_equip1}} - {{us.score_equip2}}</td> -->
             <td>{{us.arbitre}}</td>
             <td>{{formatDate(us.date)}}</td>
-            <td class="text-end text-nowrap"><!-- Button trigger modal -->
+            <td *ngIf="authService.isAuthenticated()" class="text-end text-nowrap"><!-- Button trigger modal -->
               <button type="button" (click)="setData(us)" class="btn btn-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#exampleModal">
                 <i class="bi bi-pencil" aria-hidden="true"></i> Modifier
               </button>

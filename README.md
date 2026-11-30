@@ -28,6 +28,7 @@ Les points forts du projet sont la génération de rencontres, la gestion des ph
 - Bootstrap
 - Angular Material
 - Bootstrap Icons
+- Anime.js
 - Axios
 - SweetAlert2
 - Karma / Jasmine
@@ -62,6 +63,19 @@ Les points forts du projet sont la génération de rencontres, la gestion des ph
 ```
 
 ## Fonctionnalités principales
+
+### Accueil et animations
+
+- La page d'accueil présente un terrain de football en perspective CSS et un ballon SVG ombré.
+- Anime.js est chargé à la demande sur cette page pour animer l'arrivée du contenu et le ballon.
+- Les animations sont désactivées lorsque la préférence système `prefers-reduced-motion` est active.
+
+### Consultation et actions authentifiées
+
+- Les visiteurs non connectés peuvent consulter les tournois, les matchs et leurs détails.
+- Les contrôles de création, de modification et de suppression sont affichés uniquement aux utilisateurs connectés.
+- Les détails des matchs restent consultables, mais leurs champs de score sont en lecture seule pour les visiteurs.
+- L'accès direct à la page de création de tournoi est protégé par la garde d'authentification Angular.
 
 ### Tournois
 
