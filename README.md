@@ -70,6 +70,7 @@ Les points forts du projet sont la génération de rencontres, la gestion des ph
 - Anime.js est chargé à la demande sur cette page pour animer l'arrivée du contenu et le ballon.
 - Les animations sont désactivées lorsque la préférence système `prefers-reduced-motion` est active.
 - Le pied de page passe d'une colonne sur mobile à deux colonnes sur petit écran et trois colonnes sur grand écran, avec des liens et icônes sociales adaptés au tactile.
+- L'en-tête utilise un menu mobile accessible avec bouton d'ouverture, fermeture au clic sur un lien ou avec Échap, une navigation horizontale sur grand écran et de légères animations de survol/clic respectant la préférence de réduction des mouvements.
 
 ### Consultation et actions authentifiées
 
@@ -82,6 +83,7 @@ Les points forts du projet sont la génération de rencontres, la gestion des ph
 ### Tournois
 
 - Création et modification des tournois.
+- La liste des tournois présente chaque compétition dans une carte responsive avec un accès direct au calendrier et des actions d'administration réservées aux comptes connectés.
 - Sélection des équipes participantes.
 - Choix de la semaine de début et des jours de compétition.
 - Organisation en phases directes ou en poules.
@@ -93,12 +95,14 @@ Les points forts du projet sont la génération de rencontres, la gestion des ph
 
 - Création et mise à jour des matchs.
 - Gestion des scores et des dates.
+- Les cartes de match présentent clairement les équipes, le score, les tirs au but, la date et l'état de la rencontre, avec une mise en page adaptée aux petits écrans.
 - Calcul des points en phase de poule.
 - Sélection automatique des équipes qualifiées dans les phases suivantes.
 - Consultation des matchs par tournoi.
 
 ### Équipes et utilisateurs
 
+- La page responsive `/equipes` présente les équipes sous forme de liste consultable et recherchable, avec les commandes d'ajout, de modification et de suppression réservées aux administrateurs connectés. L'ancienne adresse `/resulta` redirige vers la nouvelle route.
 - Gestion des équipes : ajout, modification, consultation et suppression.
 - Inscription et connexion des utilisateurs.
 - Hashage des mots de passe avec bcrypt.

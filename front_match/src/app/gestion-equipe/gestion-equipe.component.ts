@@ -1,116 +1,133 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import {ApiserviceService} from '../apiservice.service';
-import axios from 'axios';
 import { NgForm } from '@angular/forms';
-import { AuthService } from '../services/auth.service';
+import axios from 'axios';
 import Swal from 'sweetalert2';
+import { AuthService } from '../services/auth.service';
+
+interface Team {
+  id: number;
+  name: string;
+}
 
 @Component({
   selector: 'app-gestion-equipe',
   templateUrl: './gestion-equipe.component.html',
   styleUrls: ['./gestion-equipe.component.scss']
 })
-export class GestionEquipeComponent implements OnInit{
+export class GestionEquipeComponent implements OnInit {
+  name = '';
+  searchTerm = '';
+  loader = true;
+  loadError = false;
+  equip: Team = { id: 0, name: '' };
+  readData: Team[] = [];
 
-  name: string = '';
-  loader:boolean = true;
-  equip:any={
-    id:null,
-    name:""
+  constructor(public authService: AuthService) { }
+
+  get filteredTeams(): Team[] {
+    const search = this.searchTerm.trim().toLocaleLowerCase();
+    return this.readData.filter(team => team.name.toLocaleLowerCase().includes(search));
   }
-  constructor(public authService:AuthService) { }
-  
-  readData:any;
-  
-  ngOnInit(): void{
-    this.getAll();
+
+  ngOnInit(): void {
+    void this.getAll();
   }
-  setData(item:any){
-    this.equip={
-      id:item.id,
-      name:item.name
+
+  getInitials(name: string): string {
+    const words = name.trim().split(/\s+/).filter(Boolean);
+    if (words.length > 1) {
+      return `${words[0][0]}${words[1][0]}`.toLocaleUpperCase();
+    }
+    return (words[0] || 'EQ').slice(0, 2).toLocaleUpperCase();
+  }
+
+  setData(item: Team): void {
+    this.equip = { id: item.id, name: item.name };
+  }
+
+  resetData(): void {
+    this.equip = { id: 0, name: '' };
+    this.name = '';
+  }
+
+  async onSubmit(form: NgForm): Promise<void> {
+    if (!form.valid || !this.name.trim()) {
+      return;
+    }
+    await this.addEquip(this.name.trim());
+  }
+
+  async addEquip(name: string): Promise<void> {
+    try {
+      await axios.post('equip/create', { name });
+      this.AlertSuccess('L’équipe a été ajoutée.');
+      await this.getAll();
+    } catch (error) {
+      console.error('Échec de l’ajout de l’équipe.', error);
+      this.AlertError('Impossible d’ajouter cette équipe.');
     }
   }
-  resetData(){
-    this.equip={
-      id:null,
-      name:""
+
+  isValidated(): boolean {
+    return Boolean(this.equip.name.trim());
+  }
+
+  async update(): Promise<void> {
+    if (!this.isValidated()) {
+      return;
     }
-    this.name="";
+    try {
+      await axios.put('equip/update', this.equip);
+      this.AlertSuccess('Les modifications ont été enregistrées.');
+      await this.getAll();
+    } catch (error) {
+      console.error('Échec de la modification de l’équipe.', error);
+      this.AlertError('Impossible de modifier cette équipe.');
+    }
   }
-  async onSubmit(form: NgForm){
-    await this.addEquip(this.name);
+
+  async Delete(key: number): Promise<void> {
+    try {
+      await axios.delete(`equip/delete/${key}`);
+      this.AlertSuccess('L’équipe a été supprimée.');
+      await this.getAll();
+    } catch (error) {
+      console.error('Échec de la suppression de l’équipe.', error);
+      this.AlertError('Impossible de supprimer cette équipe.');
+    }
   }
-  async addEquip(name:string){
-    await axios.post('equip/create',{name})
-      .then(res=>{
-        console.log("ajouter avec success");
-        this.AlertSuccess("ajouter avec success");
-        this.getAll();
-      })
-    .catch (error=> {
-      console.log(error);
-      this.AlertError("add not success");
-    })
-  }
-  isValidated(){
-    if(this.equip.name.trim()=="" || this.equip.score==0)
-      return false;
-    return true;
-  }
-  async update(){
-    console.log("equip updated:",this.equip)
-    await axios.put('equip/update',this.equip)
-    .then(res=>{
-      console.log("update avec success");
-      this.AlertSuccess("Modification avec succes");
-      this.getAll();
-    })
-  .catch (error=> {
-    console.log(error);
-    this.AlertError("Erreur de modification");
-  });
-  }
-  async Delete(key:number){
-      await axios.delete('equip/delete/'+key)
-      .then(res=>{
-        console.log("update avec success");
-        this.getAll();
-        this.AlertSuccess("Delete succefully")
-      })
-    .catch (error=> {
-      console.log(error);
-      this.AlertError("Erreur de suppression");
-    });
-  }
-  async getAll(){
+
+  async getAll(): Promise<void> {
     this.resetData();
-      this.loader = true;
-      await axios.get('equip/all')
-      .then(res=>{
-        this.readData = res.data;
-        this.loader = false;
-      })
-    .catch (error=> {
-      console.log(error);
+    this.loader = true;
+    this.loadError = false;
+    try {
+      const response = await axios.get<Team[]>('equip/all');
+      if (!Array.isArray(response.data)) {
+        throw new Error('The teams endpoint returned an invalid response.');
+      }
+      this.readData = response.data;
+    } catch (error) {
+      console.error('Échec du chargement des équipes.', error);
+      this.loadError = true;
+    } finally {
       this.loader = false;
-    })
-
-  };
-  AlertSuccess(message:string){
-    Swal.fire({
-      title: "Success",
-      text: message,
-      icon: "success"
-    });
+    }
   }
-  AlertError(message:string){
-    Swal.fire({
-      title: "Error",
+
+  AlertSuccess(message: string): void {
+    void Swal.fire({
+      title: 'Terminé',
       text: message,
-      icon: "error"
+      icon: 'success'
     });
   }
 
+  AlertError(message: string): void {
+    void Swal.fire({
+      title: 'Une erreur est survenue',
+      text: message,
+      icon: 'error'
+    });
+  }
 }

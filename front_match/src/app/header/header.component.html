@@ -1,23 +1,27 @@
 <header class="ps-header">
-  <nav class="container-xl d-flex flex-wrap align-items-center py-2" aria-label="Navigation principale">
+  <nav class="container-xl ps-nav" aria-label="Navigation principale" (keydown.escape)="closeMenu()">
     <a class="ps-brand d-flex align-items-center gap-2 text-decoration-none" routerLink="">
       <img src="assets/img/logo/logo_trial.png" width="44" height="44" alt="ISPMST"/>
       <span class="ps-brand__name">ISPMST</span>
     </a>
 
-    <input type="checkbox" id="psNavToggle" class="ps-toggle visually-hidden">
-    <label for="psNavToggle" class="ps-burger ms-auto d-lg-none">
-      <i class="bi bi-list" aria-hidden="true"></i>
-      <span class="visually-hidden">Ouvrir ou fermer le menu</span>
-    </label>
+    <button
+      type="button"
+      class="ps-burger"
+      [attr.aria-expanded]="isMenuOpen"
+      aria-controls="ps-primary-nav"
+      [attr.aria-label]="isMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'"
+      (click)="toggleMenu()">
+      <i class="bi" [ngClass]="isMenuOpen ? 'bi-x-lg' : 'bi-list'" aria-hidden="true"></i>
+    </button>
 
-    <ul class="ps-menu list-unstyled mb-0 ms-lg-auto">
-      <li class="navlink"><a class="ps-link" routerLink="" routerLinkActive="is-active" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{exact: true}">Accueil</a></li>
-      <li *ngIf="authService.isAuthenticated()" class="navlink"><a class="ps-link" routerLink="/resulta" routerLinkActive="is-active" ariaCurrentWhenActive="page">Équipes</a></li>
-      <li class="navlink"><a class="ps-link" routerLink="/matches" routerLinkActive="is-active" ariaCurrentWhenActive="page">Match</a></li>
-      <li *ngIf="authService.isAuthenticated()" class="navlink"><a class="ps-link" routerLink="/register" routerLinkActive="is-active" ariaCurrentWhenActive="page">S'inscrire</a></li>
-      <li *ngIf="!authService.isAuthenticated()" class="navlink nav-lgoin"><a class="btn btn-primary btn-sm" routerLink="/identification">Connexion</a></li>
-      <li *ngIf="authService.isAuthenticated()" class="navlink nav-lgoin"><a class="btn btn-primary btn-sm" routerLink="/profile">Profil</a></li>
+    <ul id="ps-primary-nav" class="ps-menu list-unstyled mb-0" [class.is-open]="isMenuOpen">
+      <li class="navlink"><a class="ps-link" routerLink="" routerLinkActive="is-active" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{exact: true}" (click)="closeMenu()">Accueil</a></li>
+      <li *ngIf="authService.isAuthenticated()" class="navlink"><a class="ps-link" routerLink="/equipes" routerLinkActive="is-active" ariaCurrentWhenActive="page" (click)="closeMenu()">Équipes</a></li>
+      <li class="navlink"><a class="ps-link" routerLink="/matches" routerLinkActive="is-active" ariaCurrentWhenActive="page" (click)="closeMenu()">Match</a></li>
+      <li *ngIf="authService.isAuthenticated()" class="navlink"><a class="ps-link" routerLink="/register" routerLinkActive="is-active" ariaCurrentWhenActive="page" (click)="closeMenu()">S'inscrire</a></li>
+      <li *ngIf="!authService.isAuthenticated()" class="navlink"><a class="ps-link ps-link--auth" routerLink="/identification" (click)="closeMenu()"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Connexion</a></li>
+      <li *ngIf="authService.isAuthenticated()" class="navlink"><a class="ps-link ps-link--auth" routerLink="/profile" (click)="closeMenu()"><i class="bi bi-person-circle" aria-hidden="true"></i> Profil</a></li>
     </ul>
   </nav>
 </header>

@@ -3,12 +3,12 @@
   <div class="container-xl py-4 py-lg-5">
     <section class="profile-hero ps-rise" aria-labelledby="profile-title">
       <div class="profile-hero__content">
-        <span class="profile-kicker"><i class="bi bi-shield-lock-fill" aria-hidden="true"></i> Espace administrateur</span>
+        <span class="profile-kicker d-inline-flex align-items-center gap-2"><i class="bi bi-shield-lock-fill" aria-hidden="true"></i> Espace administrateur</span>
         <h1 id="profile-title">Bonjour, {{ user.username || 'Administrateur' }}</h1>
         <p>Votre espace personnel pour suivre et organiser la saison.</p>
         <div class="profile-hero__badges">
-          <span class="profile-status"><span aria-hidden="true"></span> Session active</span>
-          <span class="profile-role"><i class="bi bi-person-gear" aria-hidden="true"></i> Administrateur</span>
+          <span class="profile-status badge rounded-pill text-bg-success"><i class="bi bi-check-circle" aria-hidden="true"></i> Session active</span>
+          <span class="profile-role badge rounded-pill text-bg-light"><i class="bi bi-person-gear" aria-hidden="true"></i> Administrateur</span>
         </div>
       </div>
       <div class="profile-hero__identity">
@@ -20,40 +20,16 @@
       </div>
     </section>
 
-    <section class="profile-overview" aria-label="Résumé du compte">
-      <article class="profile-overview-card">
-        <span class="profile-overview-card__icon"><i class="bi bi-person-badge" aria-hidden="true"></i></span>
-        <div>
-          <p>Type de compte</p>
-          <h2>Administrateur</h2>
-        </div>
-      </article>
-      <article class="profile-overview-card">
-        <span class="profile-overview-card__icon"><i class="bi bi-check-circle" aria-hidden="true"></i></span>
-        <div>
-          <p>État de la session</p>
-          <h2>Connecté</h2>
-        </div>
-      </article>
-      <article class="profile-overview-card">
-        <span class="profile-overview-card__icon"><i class="bi bi-envelope" aria-hidden="true"></i></span>
-        <div class="text-break">
-          <p>Adresse de contact</p>
-          <h2>{{ user.email }}</h2>
-        </div>
-      </article>
-    </section>
-
     <section class="profile-section" aria-labelledby="profile-shortcuts-title">
       <div class="profile-section__heading">
         <div>
-          <p class="profile-eyebrow">Votre saison</p>
+          <p class="profile-eyebrow text-success text-uppercase small fw-bold mb-1">Votre saison</p>
           <h2 id="profile-shortcuts-title">Accès rapides</h2>
         </div>
-        <p>Retrouvez les outils essentiels de gestion du tournoi.</p>
+        <p class="text-secondary small">Retrouvez les outils essentiels de gestion du tournoi.</p>
       </div>
       <div class="profile-shortcuts">
-        <a class="profile-shortcut" routerLink="/resulta">
+        <a class="profile-shortcut card border-0 shadow-sm" routerLink="/equipes">
           <span class="profile-shortcut__icon"><i class="bi bi-people" aria-hidden="true"></i></span>
           <span class="profile-shortcut__copy">
             <strong>Gérer les équipes</strong>
@@ -61,7 +37,7 @@
           </span>
           <i class="bi bi-arrow-up-right profile-shortcut__arrow" aria-hidden="true"></i>
         </a>
-        <a class="profile-shortcut" routerLink="/matches">
+        <a class="profile-shortcut card border-0 shadow-sm" routerLink="/matches">
           <span class="profile-shortcut__icon"><i class="bi bi-calendar2-week" aria-hidden="true"></i></span>
           <span class="profile-shortcut__copy">
             <strong>Voir les matchs</strong>
@@ -69,7 +45,7 @@
           </span>
           <i class="bi bi-arrow-up-right profile-shortcut__arrow" aria-hidden="true"></i>
         </a>
-        <a class="profile-shortcut" routerLink="/creer-tournoi">
+        <a class="profile-shortcut card border-0 shadow-sm" routerLink="/creer-tournoi">
           <span class="profile-shortcut__icon"><i class="bi bi-trophy" aria-hidden="true"></i></span>
           <span class="profile-shortcut__copy">
             <strong>Créer un tournoi</strong>
@@ -80,9 +56,9 @@
       </div>
     </section>
 
-    <section class="profile-account" aria-labelledby="profile-account-title">
+    <section class="profile-account card border-0 shadow-sm" aria-labelledby="profile-account-title">
       <div class="profile-account__details">
-        <p class="profile-eyebrow">Informations personnelles</p>
+        <p class="profile-eyebrow text-success text-uppercase small fw-bold mb-1">Informations personnelles</p>
         <h2 id="profile-account-title">Votre compte</h2>
         <dl class="profile-details">
           <div>
@@ -100,10 +76,10 @@
         </dl>
       </div>
       <aside class="profile-security">
-        <span class="profile-security__icon"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
+        <span class="profile-security__icon d-inline-flex align-items-center justify-content-center p-2 mb-3 rounded bg-success-subtle text-success fs-5"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
         <h3>Sécurité du compte</h3>
         <p>Mettez à jour vos informations ou votre mot de passe depuis les paramètres du profil.</p>
-        <div class="profile-security__actions">
+        <div class="profile-security__actions d-flex flex-wrap gap-2 mt-3">
           <button type="button" *ngIf="authService.isAuthenticated()" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#userModalLabel">
             <i class="bi bi-pencil me-1" aria-hidden="true"></i> Modifier le profil
           </button>

@@ -1,99 +1,128 @@
-<div *ngIf="loader" class="spinner-border text-info d-block mx-auto my-5" role="status">
-  <span class="visually-hidden">Loading...</span>
+<div *ngIf="loader" class="spinner-border text-info d-block mx-auto my-5" role="status" aria-live="polite">
+  <span class="visually-hidden">Chargement des matchs</span>
 </div>
-<div class="row g-3 ps-stagger" *ngIf="!loader">
-  <ng-template #phaseCard let-us let-showPool="showPool">
+
+<div class="match-calendar" *ngIf="!loader">
+  <ng-template #matchCard let-us let-showPool="showPool">
     <div class="col-12 col-md-6 col-xl-4">
-      <div class="card ps-match h-100">
+      <article class="card ps-match h-100">
         <div class="card-body d-flex flex-column">
-          <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
-            <div>
-              <div class="small text-secondary">{{getDay(us.date)}}</div>
-              <div class="fw-semibold text-primary">{{us.date?.slice(0,10)}}</div>
+          <div class="match-card__top">
+            <div class="match-card__date">
+              <span>{{ getDay(us.date) }}</span>
+              <strong><i class="bi bi-calendar3" aria-hidden="true"></i> {{ us.date?.slice(0, 10) || 'Date à confirmer' }}</strong>
             </div>
-            <span class="badge text-bg-primary" *ngIf="showPool" title="Pool">{{pools[us.id_equip1]?.name}}</span>
+            <span class="match-card__pool" *ngIf="showPool">
+              <i class="bi bi-diagram-3" aria-hidden="true"></i>
+              {{ pools[us.id_equip1]?.name || 'Phase de poules' }}
+            </span>
           </div>
-          <div class="row row-cols-3 g-2 text-center align-items-center">
-            <div class="col"><h3 class="h6 ps-team mb-0">{{getRes(us?.id_equip1)}}</h3></div>
-            <div class="col"><div class="ps-vs">VS</div></div>
-            <div class="col"><h3 class="h6 ps-team mb-0">{{getRes(us?.id_equip2)}}</h3></div>
-            <div class="col">
-              <span class="badge text-bg-success ps-score" *ngIf="us.score_equip1>us.score_equip2  || us.point1>us.point2">{{us.score_equip1}} </span>
-              <span class="badge text-bg-danger ps-score" *ngIf="us.score_equip1<us.score_equip2  || us.point1<us.point2">{{us.score_equip1}}</span>
-              <b class="d-block small" *ngIf="us.score_equip1==us.score_equip2 && us.score_equip2!=null">({{us.point1}})</b>
+
+          <div class="match-card__scoreboard">
+            <div class="match-card__teams">
+              <div class="match-card__team">
+                <span class="match-card__crest" aria-hidden="true"><i class="bi bi-shield-fill"></i></span>
+                <h3 class="ps-team">{{ getRes(us?.id_equip1) || 'Équipe à déterminer' }}</h3>
+              </div>
+              <div class="match-card__team">
+                <span class="match-card__crest" aria-hidden="true"><i class="bi bi-shield-fill"></i></span>
+                <h3 class="ps-team">{{ getRes(us?.id_equip2) || 'Équipe à déterminer' }}</h3>
+              </div>
             </div>
-            <div class="col">
-              <span class="badge text-bg-success" *ngIf="getEtat(us.date,us.score_equip1)==2">Terminer</span>
-              <span class="badge text-bg-info" *ngIf="getEtat(us.date,us.score_equip1)==1">En cours</span>
-              <span class="badge text-bg-secondary" *ngIf="getEtat(us.date,us.score_equip1)==0">En attente</span>
-            </div>
-            <div class="col">
-              <span class="badge text-bg-danger ps-score" *ngIf="us.score_equip1>us.score_equip2 || us.point1>us.point2">{{us.score_equip2}}</span>
-              <span class="badge text-bg-success ps-score" *ngIf="us.score_equip1<us.score_equip2 || us.point1<us.point2">{{us.score_equip2}}</span>
-              <b class="d-block small" *ngIf="us.score_equip1==us.score_equip2 && us.score_equip2!=null">({{us.point2}})</b>
+
+            <div class="match-card__scoreline">
+              <div class="match-card__scoregroup">
+                <strong
+                  class="match-card__score"
+                  [class.match-card__score--winner]="us.score_equip1 != null && (us.score_equip1 > us.score_equip2 || (us.score_equip1 === us.score_equip2 && us.point1 > us.point2))">
+                  {{ us.score_equip1 ?? '—' }}
+                </strong>
+                <small class="match-card__penalties" *ngIf="us.score_equip1 === us.score_equip2 && us.score_equip2 != null">
+                  TAB {{ us.point1 ?? '—' }}
+                </small>
+              </div>
+              <span class="match-card__vs" aria-label="contre">VS</span>
+              <div class="match-card__scoregroup">
+                <strong
+                  class="match-card__score"
+                  [class.match-card__score--winner]="us.score_equip2 != null && (us.score_equip2 > us.score_equip1 || (us.score_equip1 === us.score_equip2 && us.point2 > us.point1))">
+                  {{ us.score_equip2 ?? '—' }}
+                </strong>
+                <small class="match-card__penalties" *ngIf="us.score_equip1 === us.score_equip2 && us.score_equip2 != null">
+                  TAB {{ us.point2 ?? '—' }}
+                </small>
+              </div>
             </div>
           </div>
-          <div class="mt-auto pt-3"><button class="btn btn-secondary btn-sm w-100" (click)="setData(us)" data-bs-toggle="modal" data-bs-target="#CardModal">Détails</button></div>
+
+          <div class="match-card__footer">
+            <span
+              class="match-card__status"
+              [class.match-card__status--live]="getEtat(us.date, us.score_equip1) === 1"
+              [class.match-card__status--complete]="getEtat(us.date, us.score_equip1) === 2">
+              <span aria-hidden="true"></span>
+              {{ getEtat(us.date, us.score_equip1) === 2 ? 'Terminé' : getEtat(us.date, us.score_equip1) === 1 ? 'En cours' : 'À venir' }}
+            </span>
+            <button
+              type="button"
+              class="btn btn-primary match-card__details"
+              (click)="setData(us)"
+              data-bs-toggle="modal"
+              data-bs-target="#CardModal"
+              [attr.aria-label]="'Détails du match ' + (getRes(us?.id_equip1) || 'équipe 1') + ' contre ' + (getRes(us?.id_equip2) || 'équipe 2')">
+              <i class="bi bi-card-text" aria-hidden="true"></i> Détails du match
+              <i class="bi bi-arrow-up-right ms-auto" aria-hidden="true"></i>
+            </button>
+          </div>
         </div>
-      </div>
+      </article>
     </div>
   </ng-template>
 
-  <h2 class="ps-section" *ngIf="readpool.length>0">Élimination par pool:</h2>
-  <div class="col-12 col-md-6 col-xl-4" *ngFor = 'let us of readpool; index as i' >
-    <div class="card ps-match h-100">
-      <div class="card-body d-flex flex-column">
-        <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
-          <div>
-            <div class="small text-secondary">{{getDay(us.date)}}</div>
-            <div class="fw-semibold text-primary">{{us.date?.slice(0,10)}}</div>
-          </div>
-          <span class="badge text-bg-primary" title="Pool">{{pools[us.id_equip1]?.name}}</span>
-        </div>
-        <div class="row row-cols-3 g-2 text-center align-items-center">
-          <div class="col"><h3 class="h6 ps-team mb-0">{{getRes(us?.id_equip1)}}</h3></div>
-          <div class="col"><div class="ps-vs">VS</div></div>
-          <div class="col"><h3 class="h6 ps-team mb-0">{{getRes(us?.id_equip2)}}</h3></div>
-          <div class="col">
-            <span class="badge text-bg-success ps-score" *ngIf="us.score_equip1>us.score_equip2">{{us.score_equip1}}</span>
-            <span class="badge text-bg-danger ps-score" *ngIf="us.score_equip1<=us.score_equip2">{{us.score_equip1}}</span>
-          </div>
-          <div class="col">
-            <span class="badge text-bg-success" *ngIf="getEtat(us.date,us.score_equip1)==2">Terminer</span>
-            <span class="badge text-bg-info" *ngIf="getEtat(us.date,us.score_equip1)==1">En cours</span>
-            <span class="badge text-bg-secondary" *ngIf="getEtat(us.date,us.score_equip1)==0">En attente</span>
-          </div>
-          <div class="col">
-            <span class="badge text-bg-danger ps-score" *ngIf="us.score_equip1>us.score_equip2">{{us.score_equip2}}</span>
-            <span class="badge text-bg-success ps-score" *ngIf="us.score_equip1<=us.score_equip2">{{us.score_equip2}}</span>
-          </div>
-        </div>
-        <div class="mt-auto pt-3"><button class="btn btn-secondary btn-sm w-100" (click)="setData(us)" data-bs-toggle="modal" data-bs-target="#CardModal">Détails</button></div>
-      </div>
+  <section class="match-stage" *ngIf="readpool.length > 0">
+    <h2 class="ps-section">Phase de poules</h2>
+    <div class="row g-3 ps-stagger">
+      <ng-container *ngFor="let us of readpool">
+        <ng-container *ngTemplateOutlet="matchCard; context: {$implicit: us, showPool: true}"></ng-container>
+      </ng-container>
     </div>
-  </div>
+  </section>
 
-  <h2 class="ps-section" *ngIf="readhuit.length>0 && readpool.length>0">Huitiéme de finale:</h2>
-  <h2 class="ps-section" *ngIf="readhuit.length>0 && readpool.length==0">Élimination par pool:</h2>
-  <ng-container *ngFor = 'let us of readhuit; index as i'>
-    <ng-container *ngTemplateOutlet="phaseCard; context: {$implicit: us, showPool: readhuit.length>0 && readpool.length==0}"></ng-container>
-  </ng-container>
+  <section class="match-stage" *ngIf="readhuit.length > 0">
+    <h2 class="ps-section">{{ readpool.length > 0 ? 'Huitièmes de finale' : 'Élimination par poules' }}</h2>
+    <div class="row g-3 ps-stagger">
+      <ng-container *ngFor="let us of readhuit">
+        <ng-container *ngTemplateOutlet="matchCard; context: {$implicit: us, showPool: readpool.length === 0}"></ng-container>
+      </ng-container>
+    </div>
+  </section>
 
-  <h2 class="ps-section" *ngIf="readquart.length>0 && readpool.length>0">Quart de final:</h2>
-  <h2 class="ps-section" *ngIf="readquart.length>0 && readpool.length==0 && readhuit.length==0" > Élimination par pool:</h2>
-  <ng-container *ngFor = 'let us of readquart; index as i'>
-    <ng-container *ngTemplateOutlet="phaseCard; context: {$implicit: us, showPool: readquart.length>0 && readpool.length==0}"></ng-container>
-  </ng-container>
+  <section class="match-stage" *ngIf="readquart.length > 0">
+    <h2 class="ps-section">{{ readpool.length > 0 ? 'Quarts de finale' : (readhuit.length === 0 ? 'Élimination par poules' : 'Quarts de finale') }}</h2>
+    <div class="row g-3 ps-stagger">
+      <ng-container *ngFor="let us of readquart">
+        <ng-container *ngTemplateOutlet="matchCard; context: {$implicit: us, showPool: readquart.length > 0 && readpool.length === 0}"></ng-container>
+      </ng-container>
+    </div>
+  </section>
 
-  <h2 class="ps-section" *ngIf="readdemi.length>0">Demi final:</h2>
-  <ng-container *ngFor = 'let us of readdemi; index as i'>
-    <ng-container *ngTemplateOutlet="phaseCard; context: {$implicit: us, showPool: false}"></ng-container>
-  </ng-container>
+  <section class="match-stage" *ngIf="readdemi.length > 0">
+    <h2 class="ps-section">Demi-finales</h2>
+    <div class="row g-3 ps-stagger">
+      <ng-container *ngFor="let us of readdemi">
+        <ng-container *ngTemplateOutlet="matchCard; context: {$implicit: us, showPool: false}"></ng-container>
+      </ng-container>
+    </div>
+  </section>
 
-  <h2 class="ps-section" *ngIf="readfinal.length>0">Final:</h2>
-  <ng-container *ngFor = 'let us of readfinal; index as i'>
-    <ng-container *ngTemplateOutlet="phaseCard; context: {$implicit: us, showPool: false}"></ng-container>
-  </ng-container>
+  <section class="match-stage" *ngIf="readfinal.length > 0">
+    <h2 class="ps-section">Finale</h2>
+    <div class="row g-3 ps-stagger">
+      <ng-container *ngFor="let us of readfinal">
+        <ng-container *ngTemplateOutlet="matchCard; context: {$implicit: us, showPool: false}"></ng-container>
+      </ng-container>
+    </div>
+  </section>
 </div>
 
 <div class="modal fade" id="CardModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">

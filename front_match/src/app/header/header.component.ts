@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import {IdentificationComponent} from '../identification/identification.component';
 import { AuthService } from '../services/auth.service';
 
 
@@ -9,8 +8,17 @@ import { AuthService } from '../services/auth.service';
   styleUrls: ['./header.component.scss']
 })
 export class HeaderComponent implements OnInit {
+  isMenuOpen = false;
+
   constructor(public authService:AuthService) { }
   ngOnInit(): void {
   }
 
+  toggleMenu(): void {
+    this.isMenuOpen = !this.isMenuOpen;
+  }
+
+  closeMenu(): void {
+    this.isMenuOpen = false;
+  }
 }
