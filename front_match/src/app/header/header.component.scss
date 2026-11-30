@@ -1,9 +1,13 @@
 :host { display: block; }
 
 .ps-header {
-  background: var(--ps-graphite-900);
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  background: rgba(20, 24, 26, .96);
   border-bottom: 1px solid rgba(255, 255, 255, .08);
   box-shadow: 0 6px 24px -14px #000;
+  backdrop-filter: blur(14px);
 }
 .ps-brand { color: #fff; }
 .ps-brand:hover { color: #fff; }

@@ -1,52 +1,117 @@
 <app-header></app-header>
 
-<main>
-  <section class="ps-hero text-white">
-    <div class="container-xl py-5">
-      <div class="row py-lg-4">
-        <div class="col-lg-9 ps-rise">
-          <span class="badge text-bg-info mb-3">ISPMST</span>
-          <h1 class="display-5 fw-bold mb-3">Bienvenue sur Integrated System of Planification and Management of Soccer Tournament (ISPMST)</h1>
-          <p class="lead text-white-50 mb-0">Bienvenue sur ISPMST, où le football va au-delà des simples actualités. Nous sommes ravis de vous annoncer une fonctionnalité unique qui vous permet de gérer vos propres matchs et tournois directement sur notre site. Plongeons dans cette nouvelle dimension interactive du monde du football.</p>
+<main class="home-page">
+  <section class="home-hero text-white">
+    <div class="container-xl home-hero__inner">
+      <div class="home-hero__content">
+        <span class="home-hero__eyebrow"><i class="bi bi-circle-fill" aria-hidden="true"></i> LE FOOTBALL, BIEN ORGANISÉ</span>
+        <h1>Le terrain est à vous.<br><span>À vous de jouer.</span></h1>
+        <p class="home-hero__copy">Planifiez vos matchs, réunissez vos équipes et faites vivre vos tournois. Toute votre saison de football, au même endroit.</p>
+        <div class="home-hero__actions">
+          <a class="btn btn-primary btn-lg" routerLink="/creer-tournoi">
+            Créer un tournoi <i class="bi bi-arrow-up-right ms-2" aria-hidden="true"></i>
+          </a>
+          <a class="home-hero__secondary" routerLink="/matches">
+            Explorer les matchs <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="home-hero__proof">
+          <span class="home-hero__proof-icon"><i class="bi bi-check2" aria-hidden="true"></i></span>
+          <span>Simple à organiser. Passionnant à jouer.</span>
+        </div>
+      </div>
+
+      <div class="home-hero__visual" aria-hidden="true">
+        <div class="home-pitch">
+          <span class="home-pitch__halfway"></span>
+          <span class="home-pitch__circle"></span>
+          <span class="home-pitch__box home-pitch__box--top"></span>
+          <span class="home-pitch__box home-pitch__box--bottom"></span>
+          <span class="home-pitch__spot"></span>
+        </div>
+        <div class="home-hero__ball"><span></span></div>
+        <div class="home-hero__visual-label">
+          <span class="home-hero__visual-icon"><i class="bi bi-trophy-fill"></i></span>
+          <span><strong>Le coup d’envoi</strong><small>de votre prochaine saison</small></span>
+          <i class="bi bi-arrow-up-right ms-auto"></i>
+        </div>
+        <span class="home-hero__spark home-hero__spark--one"></span>
+        <span class="home-hero__spark home-hero__spark--two"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-highlights" aria-label="Les essentiels">
+    <div class="container-xl">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="home-highlight">
+            <span class="home-highlight__icon"><i class="bi bi-calendar2-check" aria-hidden="true"></i></span>
+            <span><strong>Planifiez vos matchs</strong><small>Un calendrier clair pour toute l’équipe</small></span>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="home-highlight">
+            <span class="home-highlight__icon"><i class="bi bi-diagram-3" aria-hidden="true"></i></span>
+            <span><strong>Lancez un tournoi</strong><small>Des rencontres jusqu’à la finale</small></span>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="home-highlight">
+            <span class="home-highlight__icon"><i class="bi bi-people" aria-hidden="true"></i></span>
+            <span><strong>Rassemblez vos équipes</strong><small>Tout le monde joue dans le même camp</small></span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="container-xl py-5">
-    <div class="row g-4 ps-stagger">
-
-      <div class="col-lg-7">
-        <section class="card h-100">
-          <div class="card-body p-4 p-lg-5">
-            <span class="ps-avatar mb-3" aria-hidden="true"><i class="bi bi-lightning-charge-fill"></i></span>
-            <h2 class="h4 mb-3">Gérez vos matchs et tournois en un clic</h2>
-            <p>Imaginez pouvoir organiser votre propre tournoi de football entre amis ou gérer des matches passionnants de votre ligue locale, le tout depuis le confort de votre navigateur. Grâce à notre nouvelle fonctionnalité de gestion de matchs et tournois, c'est désormais possible.</p>
-            <p>Que vous soyez un entraîneur amateur, un organisateur de tournois ou simplement un passionné de football, notre plateforme vous offre un moyen convivial et intuitif de créer, planifier et suivre vos propres événements. Ajoutez les détails des matches, invitez les équipes, suivez les résultats en direct et partagez l'excitation avec vos joueurs et vos fans.</p>
-            <p class="mb-0">Cette fonctionnalité vise à rapprocher la communauté du football en offrant une plateforme centralisée pour la gestion d'événements, favorisant ainsi l'engagement et l'interaction entre les amateurs de football du monde entier.</p>
-          </div>
-        </section>
+  <section class="home-details">
+    <div class="container-xl py-5">
+      <div class="home-section-heading">
+        <span class="home-section-heading__eyebrow">VOTRE SAISON, VOTRE RYTHME</span>
+        <h2>Tout commence par un coup d’envoi.</h2>
+        <p>Les bons moments sur le terrain commencent par une organisation qui roule.</p>
       </div>
 
-      <div class="col-lg-5 d-flex flex-column gap-4">
-        <article class="card ps-lift flex-fill">
-          <div class="card-body p-4">
-            <span class="ps-avatar mb-3" aria-hidden="true"><i class="bi bi-trophy-fill"></i></span>
-            <h2 class="h5 mb-3">Créez votre propre tournoi</h2>
-            <p class="mb-0">Vous avez toujours rêvé d'organiser un tournoi entre amis ou dans votre quartier? Avec ISPMST, ce rêve devient réalité. Notre interface conviviale vous permet de créer et de personnaliser votre propre tournoi en quelques clics. Choisissez le format, invitez les équipes, planifiez les matches, et suivez les résultats en direct. Qu'il s'agisse d'un tournoi amical entre voisins ou d'une compétition plus sérieuse, la gestion est entre vos mains.</p>
-          </div>
-        </article>
-        <article class="card ps-lift flex-fill">
-          <div class="card-body p-4">
-            <span class="ps-avatar mb-3" aria-hidden="true"><i class="bi bi-people-fill"></i></span>
-            <h2 class="h5 mb-3">Organisez des matches de votre ligue locale</h2>
-            <p class="mb-0">Les ligues locales sont le cœur battant du football communautaire. Avec notre fonctionnalité de gestion de matchs, les responsables de ligues peuvent simplifier le processus d'organisation, de la planification des matches à la publication des résultats. Offrez à vos équipes une expérience transparente et engageante tout au long de la saison. Facilitez la communication, centralisez les informations et créez une communauté plus forte autour de votre ligue.</p>
-          </div>
-        </article>
-      </div>
+      <div class="row g-4 home-details__grid">
+        <div class="col-lg-7">
+          <section class="card home-detail-card h-100">
+            <div class="card-body p-4 p-lg-5">
+              <span class="home-detail-card__icon"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i></span>
+              <span class="home-detail-card__kicker">LE CENTRE DE VOTRE SAISON</span>
+              <h3 class="h4 mb-3">Gérez vos matchs et tournois en un clic</h3>
+              <p>Imaginez pouvoir organiser votre propre tournoi de football entre amis ou gérer des matches passionnants de votre ligue locale, le tout depuis le confort de votre navigateur. Grâce à notre nouvelle fonctionnalité de gestion de matchs et tournois, c'est désormais possible.</p>
+              <p>Que vous soyez un entraîneur amateur, un organisateur de tournois ou simplement un passionné de football, notre plateforme vous offre un moyen convivial et intuitif de créer, planifier et suivre vos propres événements. Ajoutez les détails des matches, invitez les équipes, suivez les résultats en direct et partagez l'excitation avec vos joueurs et vos fans.</p>
+              <p class="mb-0">Cette fonctionnalité vise à rapprocher la communauté du football en offrant une plateforme centralisée pour la gestion d'événements, favorisant ainsi l'engagement et l'interaction entre les amateurs de football du monde entier.</p>
+              <a class="home-detail-card__link" routerLink="/matches">Voir les matchs <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </section>
+        </div>
 
+        <div class="col-lg-5 d-flex flex-column gap-4">
+          <article class="card home-detail-card home-detail-card--compact flex-fill">
+            <div class="card-body p-4">
+              <span class="home-detail-card__icon"><i class="bi bi-trophy-fill" aria-hidden="true"></i></span>
+              <span class="home-detail-card__kicker">À VOUS LA COUPE</span>
+              <h3 class="h5 mb-3">Créez votre propre tournoi</h3>
+              <p class="mb-3">Vous avez toujours rêvé d'organiser un tournoi entre amis ou dans votre quartier? Avec ISPMST, ce rêve devient réalité. Notre interface conviviale vous permet de créer et de personnaliser votre propre tournoi en quelques clics. Choisissez le format, invitez les équipes, planifiez les matches, et suivez les résultats en direct. Qu'il s'agisse d'un tournoi amical entre voisins ou d'une compétition plus sérieuse, la gestion est entre vos mains.</p>
+              <a class="home-detail-card__link" routerLink="/creer-tournoi">Créer un tournoi <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+          <article class="card home-detail-card home-detail-card--compact flex-fill">
+            <div class="card-body p-4">
+              <span class="home-detail-card__icon"><i class="bi bi-people-fill" aria-hidden="true"></i></span>
+              <span class="home-detail-card__kicker">LE FOOTBALL LOCAL</span>
+              <h3 class="h5 mb-3">Organisez des matches de votre ligue locale</h3>
+              <p class="mb-3">Les ligues locales sont le cœur battant du football communautaire. Avec notre fonctionnalité de gestion de matchs, les responsables de ligues peuvent simplifier le processus d'organisation, de la planification des matches à la publication des résultats. Offrez à vos équipes une expérience transparente et engageante tout au long de la saison. Facilitez la communication, centralisez les informations et créez une communauté plus forte autour de votre ligue.</p>
+              <a class="home-detail-card__link" routerLink="/resulta">Gérer les équipes <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 </main>
 
 <app-footer></app-footer>
