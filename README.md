@@ -85,6 +85,7 @@ Les points forts du projet sont la génération de rencontres, la gestion des ph
 - Organisation en phases directes ou en poules.
 - Génération automatique de matchs avec progression vers les matchs suivants.
 - Suppression d'un tournoi avec ses matchs et ses poules associés.
+- Le classement général liste toutes les équipes inscrites, y compris celles sans match terminé. Une victoire vaut 3 points, un nul 1 point et une défaite 0 point ; les égalités sont départagées par la différence de buts, puis les buts marqués et les victoires.
 
 ### Rencontres
 

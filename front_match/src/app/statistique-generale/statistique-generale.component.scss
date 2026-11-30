@@ -1,1 +1,24 @@
 :host { display: block; }
+.standings-panel { overflow: hidden; border: 0; }
+.standings-heading {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1.2rem 1.5rem; border-bottom: 1px solid rgba(23, 69, 47, .12);
+  background: linear-gradient(120deg, #fff, #edf7f1);
+}
+.standings-kicker { color: var(--ps-forest-600, #1f7a4d); font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.standings-rules { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .4rem; }
+.standings-state { padding: 1.75rem 1.5rem; color: #5c6b63; text-align: center; }
+.standings-table { min-width: 680px; }
+.standings-table > :not(caption) > * > * { padding: .8rem 1rem; white-space: nowrap; }
+.standings-table th:nth-child(2), .standings-table td:nth-child(2) { min-width: 175px; text-align: left; }
+.standings-table tbody tr.is-leader > * { background: rgba(77, 255, 176, .13); }
+.team-cell { display: flex; flex-direction: column; gap: .15rem; white-space: normal; }
+.team-name { color: var(--ps-ink, #12201a); font-weight: 700; }
+.points-badge {
+  display: inline-grid; min-width: 2.25rem; min-height: 2.25rem; place-items: center;
+  border-radius: 999px; background: var(--ps-forest, #17452f); color: #fff; font-weight: 800;
+}
+@media (max-width: 767.98px) {
+  .standings-heading { align-items: flex-start; flex-direction: column; padding: 1.1rem; }
+  .standings-rules { justify-content: flex-start; }
+}

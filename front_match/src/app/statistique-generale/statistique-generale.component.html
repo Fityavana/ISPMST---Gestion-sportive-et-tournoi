@@ -1,42 +1,51 @@
-<div class="card mt-2 ps-rise">
-  <div class="table-responsive">
-    <div class="p-4" *ngIf="loader" role="status">
-      <span class="visually-hidden">Loading...</span>
-      <div class="ps-skeleton mb-3"></div>
-      <div class="ps-skeleton mb-3 w-75"></div>
-      <div class="ps-skeleton w-50"></div>
+<section class="standings-panel card ps-rise" aria-labelledby="standings-title">
+  <header class="standings-heading">
+    <div>
+      <p class="standings-kicker mb-1">Tournoi</p>
+      <h2 class="standings-title h4 mb-1" id="standings-title">Classement général</h2>
+      <p class="text-secondary small mb-0">Toutes les équipes, classées par résultats.</p>
     </div>
-    <table *ngIf="!loader" class="table table-striped table-hover align-middle ps-table">
-      <thead>
-        <tr>
-          <th scope="col">#</th>
-          <th scope="col">Equipe</th>
-          <th scope="col" title="Joués">J</th>
-          <th scope="col" title="Gagnés">G</th>
-          <th scope="col" title="Nuls">N</th>
-          <th scope="col" title="Perdus">P</th>
-          <th scope="col" class="d-none d-md-table-cell" title="Buts pour">BP</th>
-          <th scope="col" class="d-none d-md-table-cell" title="Buts contre">BC</th>
-          <th scope="col" title="Différence de buts">BP-BC</th>
-          <th scope="col" class="d-none d-md-table-cell" title="Buts totaux">BT</th>
-          <th scope="col" title="Points">Pts</th>
-        </tr>
-      </thead>
+    <div class="standings-rules" aria-label="Barème des points">
+      <span class="badge rounded-pill bg-white text-success border">3 pts · victoire</span>
+      <span class="badge rounded-pill bg-white text-success border">1 pt · nul</span>
+      <span class="badge rounded-pill bg-white text-success border">0 pt · défaite</span>
+    </div>
+  </header>
+  <div *ngIf="loader" class="standings-state" role="status">
+    <span class="visually-hidden">Chargement du classement...</span>
+    <div class="ps-skeleton mb-3"></div><div class="ps-skeleton mb-3 w-75"></div><div class="ps-skeleton w-50"></div>
+  </div>
+  <div *ngIf="!loader && loadError" class="standings-state" role="alert">
+    <p>{{ loadError }}</p>
+    <button type="button" class="btn btn-outline-success btn-sm" (click)="initializeData()">Réessayer</button>
+  </div>
+  <div *ngIf="!loader && !loadError && !standings.length" class="standings-state" role="status">
+    <h3 class="h6 mb-1">Aucune équipe à classer</h3>
+    <p class="mb-0">Les équipes inscrites apparaîtront ici.</p>
+  </div>
+  <div *ngIf="!loader && !loadError && standings.length" class="table-responsive">
+    <table class="table table-hover align-middle text-center ps-table standings-table">
+      <caption class="visually-hidden">Classement général des équipes du tournoi.</caption>
+      <thead><tr>
+        <th scope="col" title="Rang">#</th><th scope="col">Équipe</th>
+        <th scope="col" title="Matchs joués">J</th><th scope="col" title="Victoires">V</th>
+        <th scope="col" title="Matchs nuls">N</th><th scope="col" title="Défaites">D</th>
+        <th scope="col" title="Buts pour">BP</th><th scope="col" title="Buts contre">BC</th>
+        <th scope="col" title="Différence de buts">Diff.</th><th scope="col" title="Points">Pts</th>
+      </tr></thead>
       <tbody>
-        <tr *ngFor="let us of standings; index as i">
+        <tr *ngFor="let team of standings; index as i" [class.is-leader]="i === 0">
           <th scope="row"><span class="ps-rank" [class.ps-rank--1]="i === 0" [class.ps-rank--2]="i === 1" [class.ps-rank--3]="i === 2">{{ i + 1 }}</span></th>
-          <td class="fw-semibold">{{ getRes(us?.team) }}</td>
-          <td>{{ us.played }}</td>
-          <td>{{ us.won }}</td>
-          <td>{{ us.draw }}</td>
-          <td>{{ us.lost }}</td>
-          <td class="d-none d-md-table-cell">{{ us.goalsFor }}</td>
-          <td class="d-none d-md-table-cell">{{ us.goalsAgainst }}</td>
-          <td>{{ us.goalDifference }}</td>
-          <td class="d-none d-md-table-cell">{{ us.totalGoals }}</td>
-          <td class="fw-bold">{{ us.points }}</td>
+          <td><div class="team-cell"><span class="team-name">{{ team.teamName }}</span><small *ngIf="team.poolName" class="text-secondary">Poule {{ team.poolName }}</small></div></td>
+          <td>{{ team.played }}</td><td>{{ team.won }}</td><td>{{ team.draw }}</td><td>{{ team.lost }}</td>
+          <td>{{ team.goalsFor }}</td><td>{{ team.goalsAgainst }}</td>
+          <td [class.text-success]="team.goalDifference > 0" [class.text-danger]="team.goalDifference < 0">{{ team.goalDifference > 0 ? '+' : '' }}{{ team.goalDifference }}</td>
+          <td><span class="points-badge">{{ team.points }}</span></td>
         </tr>
       </tbody>
     </table>
   </div>
-</div>
+  <footer *ngIf="!loader && !loadError && standings.length" class="border-top p-3 text-secondary small">
+    Matchs terminés uniquement · Départage : différence de buts, buts marqués, victoires.
+  </footer>
+</section>

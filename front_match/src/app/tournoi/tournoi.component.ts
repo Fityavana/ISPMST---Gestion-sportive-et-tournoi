@@ -17,6 +17,7 @@ export class TournoiComponent {
   sub:string='';
   matchs:any;
   pools:any;
+  standingsRefreshKey = 0;
   loader:boolean=true
 
   constructor(public authService:AuthService,private route: ActivatedRoute, public di:Dialogue, private router: Router) {this.id = this.route.snapshot.paramMap.get('id')||''; }
@@ -81,6 +82,10 @@ export class TournoiComponent {
   isValidated(){
     return true;
   };
+
+  refreshStandings(){
+    this.standingsRefreshKey += 1;
+  }
 
   async delette(){
     await axios.delete('tournoi/delette/'+this.id)
