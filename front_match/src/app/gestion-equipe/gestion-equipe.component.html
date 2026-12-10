@@ -41,22 +41,22 @@
       </aside>
 
       <section class="team-roster card ps-rise" aria-labelledby="team-roster-title">
-        <header class="team-roster__header">
+        <header class="team-roster__header d-flex flex-column flex-xl-row align-items-xl-end justify-content-between gap-3 p-4 pb-3">
           <div>
             <p class="team-eyebrow">Votre championnat</p>
             <h2 id="team-roster-title">Liste des équipes</h2>
             <p class="team-roster__description">Consultez les clubs disponibles pour vos tournois.</p>
           </div>
-          <label class="team-search">
+          <label class="input-group team-search">
             <span class="visually-hidden">Rechercher une équipe</span>
-            <i class="bi bi-search" aria-hidden="true"></i>
-            <input type="search" [(ngModel)]="searchTerm" name="teamSearch" placeholder="Rechercher une équipe" />
+            <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+            <input type="search" class="form-control" [(ngModel)]="searchTerm" name="teamSearch" placeholder="Rechercher une équipe" />
           </label>
         </header>
 
-        <div class="team-roster__meta">
+        <div class="team-roster__meta d-flex justify-content-between px-4 py-2">
           <span>{{ filteredTeams.length }} résultat{{ filteredTeams.length === 1 ? '' : 's' }}</span>
-          <span class="team-roster__meta-note"><i class="bi bi-shield-check" aria-hidden="true"></i> Effectif du tournoi</span>
+          <span class="d-inline-flex align-items-center gap-1 text-success fw-semibold"><i class="bi bi-shield-check" aria-hidden="true"></i> Effectif du tournoi</span>
         </div>
 
         <div class="team-loading" *ngIf="loader" role="status" aria-label="Chargement des équipes">
@@ -74,12 +74,12 @@
           </div>
         </div>
 
-        <div class="team-list" *ngIf="!loader && !loadError && filteredTeams.length > 0">
+        <div class="team-list px-4" *ngIf="!loader && !loadError && filteredTeams.length > 0">
           <article class="team-row" *ngFor="let team of filteredTeams; index as i">
             <div class="team-row__identity">
               <span class="team-row__crest" aria-hidden="true">{{ getInitials(team.name) }}</span>
               <div class="team-row__details">
-                <span class="team-row__number">Équipe {{ i + 1 }}</span>
+                <span class="team-row__number small text-secondary text-uppercase fw-semibold">Équipe {{ i + 1 }}</span>
                 <h3>{{ team.name }}</h3>
               </div>
             </div>

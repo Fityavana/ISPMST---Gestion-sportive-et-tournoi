@@ -49,6 +49,16 @@ body {
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
 }
+
+html[data-theme="light"] body {
+  --ps-ink: #12201a;
+  --bs-body-color: #12201a;
+  color: #12201a;
+  background-color: #edf3ef;
+  background-image:
+    linear-gradient(180deg, rgba(237, 243, 239, .94), rgba(237, 243, 239, .98)),
+    url("assets/img/fond/stand.jpg");
+}
 h1, h2, h3, h4, h5, h6 { font-weight: 700; letter-spacing: -.01em; }
 ::selection { background: var(--ps-mint); color: var(--ps-graphite-900); }
 
@@ -363,6 +373,252 @@ div.swal2-container .swal2-styled:focus { box-shadow: 0 0 0 4px var(--ps-mint); 
 .home-detail-card__link:hover i { transform: translateX(4px); }
 .home-detail-card--compact .card-body { height: 100%; }
 .home-details__grid { align-items: stretch; }
+
+html[data-theme="light"] .home-hero {
+  background:
+    radial-gradient(ellipse at 74% 48%, rgba(77, 255, 176, .25), transparent 34rem),
+    linear-gradient(115deg, #f7faf8 0%, #e8f2eb 58%, #d7ecdf 100%);
+}
+html[data-theme="light"] .home-hero h1 { color: #12201a; }
+html[data-theme="light"] .home-hero__copy,
+html[data-theme="light"] .home-hero__proof { color: #52635a; }
+html[data-theme="light"] .home-hero__secondary { color: #17452f; }
+html[data-theme="light"] .home-hero__secondary:hover { color: #1f7a4d; }
+html[data-theme="light"] .home-hero__visual-label {
+  border-color: rgba(23, 69, 47, .12);
+  background: rgba(247, 250, 248, .9);
+  color: #12201a;
+  box-shadow: 0 18px 40px rgba(23, 69, 47, .16);
+}
+html[data-theme="light"] .home-hero__visual-label small { color: #5c6b63; }
+html[data-theme="light"] .home-highlights {
+  border-bottom-color: #dbe5df;
+  background: #f7faf8;
+}
+html[data-theme="light"] .home-highlight strong { color: #12201a; }
+html[data-theme="light"] .home-highlight small { color: #68756e; }
+html[data-theme="light"] .home-details { background: linear-gradient(180deg, #edf3ef 0%, #f7faf8 100%); }
+html[data-theme="light"] .home-section-heading h2 { color: #12201a; }
+html[data-theme="light"] .home-section-heading p { color: #5c6b63; }
+html[data-theme="light"] .home-detail-card {
+  border-color: rgba(23, 69, 47, .1);
+  background: #fff;
+}
+
+/* ---------- Thème partagé des vues de compétition ---------- */
+html[data-theme="light"] app-header .ps-header {
+  border-bottom-color:rgba(23,69,47,.12);
+  background:rgba(247,250,248,.96);
+  box-shadow:0 6px 24px -14px rgba(23,69,47,.35);
+}
+html[data-theme="light"] app-header .ps-brand,
+html[data-theme="light"] app-header .ps-brand:hover { color:var(--ps-forest) }
+html[data-theme="light"] app-header .ps-burger {
+  border-color:rgba(23,69,47,.18);
+  background:#fff;
+  color:var(--ps-forest);
+}
+html[data-theme="light"] app-header .ps-theme-toggle {
+  border-color:rgba(23,69,47,.2);
+  background:rgba(77,255,176,.2);
+  color:var(--ps-forest);
+}
+html[data-theme="light"] app-header .ps-theme-toggle:hover { background:rgba(77,255,176,.35) }
+html[data-theme="light"] app-header .ps-link { color:rgba(18,32,26,.72) }
+html[data-theme="light"] app-header .ps-link:hover,
+html[data-theme="light"] app-header .ps-link:focus-visible {
+  color:var(--ps-forest);
+  background:rgba(23,69,47,.07);
+}
+html[data-theme="light"] app-header .ps-link.is-active {
+  color:var(--ps-forest);
+  background:rgba(77,255,176,.22);
+  border-inline-start-color:var(--ps-forest);
+}
+
+html[data-theme="light"] app-gestion-equipe .team-page { color:var(--ps-ink) }
+html[data-theme="light"] app-gestion-equipe .team-hero {
+  border-color:rgba(23,69,47,.12);
+  background:radial-gradient(ellipse at 88% 15%,rgba(77,255,176,.28),transparent 42%),linear-gradient(120deg,#17452f,#4d8f70);
+}
+html[data-theme="light"] app-gestion-equipe .team-create,
+html[data-theme="light"] app-gestion-equipe .team-roster {
+  border-color:rgba(23,69,47,.11);
+  background:#f7faf8;
+  box-shadow:0 18px 38px -26px rgba(23,69,47,.48);
+}
+html[data-theme="light"] app-gestion-equipe .team-create h2,
+html[data-theme="light"] app-gestion-equipe .team-roster h2,
+html[data-theme="light"] app-gestion-equipe .team-row h3,
+html[data-theme="light"] app-gestion-equipe .team-error strong,
+html[data-theme="light"] app-gestion-equipe .team-empty h3 { color:var(--ps-ink) }
+html[data-theme="light"] app-gestion-equipe .team-create__description,
+html[data-theme="light"] app-gestion-equipe .team-roster__description,
+html[data-theme="light"] app-gestion-equipe .team-create__hint,
+html[data-theme="light"] app-gestion-equipe .team-error p,
+html[data-theme="light"] app-gestion-equipe .team-empty p { color:#68756e }
+html[data-theme="light"] app-gestion-equipe .team-create .form-label { color:#263a30 }
+html[data-theme="light"] app-gestion-equipe .team-create .form-control,
+html[data-theme="light"] app-gestion-equipe .team-search .form-control,
+html[data-theme="light"] app-gestion-equipe .team-search .input-group-text {
+  border-color:#dbe5df;
+  background:#fff;
+  color:var(--ps-ink);
+}
+html[data-theme="light"] app-gestion-equipe .team-roster__meta {
+  border-block-color:#e8eee9!important;
+  background:#edf4ef;
+  color:#68756e;
+}
+html[data-theme="light"] app-gestion-equipe .team-row { border-bottom-color:#e8eee9 }
+
+@media(max-width:991.98px) {
+  app-gestion-equipe .team-layout { grid-template-columns:minmax(210px,.65fr) minmax(0,1.35fr) }
+  app-gestion-equipe .team-search { width:100% }
+  app-gestion-equipe .team-row__actions .btn { padding:.4rem .55rem }
+}
+@media(max-width:767.98px) {
+  app-gestion-equipe .team-page { padding:1rem 0 2rem }
+  app-gestion-equipe .team-page__container { gap:.875rem }
+  app-gestion-equipe .team-layout { grid-template-columns:1fr }
+  app-gestion-equipe .team-hero { align-items:flex-start;flex-direction:column;min-height:0;padding:1.35rem }
+  app-gestion-equipe .team-hero h1 { font-size:clamp(2rem,10vw,2.8rem) }
+  app-gestion-equipe .team-hero__summary { width:100%;min-width:0 }
+  app-gestion-equipe .team-create { padding:1.25rem }
+  app-gestion-equipe .team-roster__header { padding:1.25rem 1.25rem 1rem!important }
+  app-gestion-equipe .team-roster__meta { padding:.7rem 1.25rem!important }
+  app-gestion-equipe .team-search { width:100% }
+  app-gestion-equipe .team-list { padding-inline:1.25rem!important }
+  app-gestion-equipe .team-row { min-height:70px }
+}
+@media(max-width:479.98px) {
+  app-gestion-equipe .team-hero__copy>p:last-child { font-size:.88rem }
+  app-gestion-equipe .team-hero__summary { padding:.6rem }
+  app-gestion-equipe .team-roster__header { gap:.8rem!important }
+  app-gestion-equipe .team-roster__description { font-size:.82rem }
+  app-gestion-equipe .team-roster__meta { font-size:.68rem }
+  app-gestion-equipe .team-roster__meta>span:last-child { max-width:130px;text-align:right }
+  app-gestion-equipe .team-row { gap:.5rem }
+  app-gestion-equipe .team-row__identity { gap:.55rem }
+  app-gestion-equipe .team-row__crest { width:38px;height:38px;border-radius:.55rem;font-size:.72rem }
+  app-gestion-equipe .team-row h3 { max-width:42vw;font-size:.88rem }
+  app-gestion-equipe .team-row__number { font-size:.65rem!important }
+  app-gestion-equipe .team-row__actions { gap:.25rem }
+  app-gestion-equipe .team-row__actions .btn { padding:.38rem .45rem }
+  app-gestion-equipe .team-row__actions .btn span { display:none }
+}
+
+html[data-theme="dark"] app-match .tournament-page { background:linear-gradient(180deg,#14181a,#111815) }
+html[data-theme="dark"] app-match .tournament-page__intro h1,
+html[data-theme="dark"] app-match .ps-tournament-card__title,
+html[data-theme="dark"] app-match .tournament-empty h2 { color:#fff }
+html[data-theme="dark"] app-match .tournament-page__description,
+html[data-theme="dark"] app-match .ps-tournament-card__description,
+html[data-theme="dark"] app-match .tournament-empty p:not(.tournament-page__eyebrow) { color:rgba(255,255,255,.62) }
+html[data-theme="dark"] app-match .ps-tournament-card,
+html[data-theme="dark"] app-match .tournament-empty {
+  border-color:rgba(255,255,255,.09);
+  background:linear-gradient(150deg,#202824,#171e1a);
+}
+html[data-theme="dark"] app-match .ps-tournament-card:hover { border-color:rgba(77,255,176,.4) }
+html[data-theme="dark"] app-match .ps-tournament-card__eyebrow { color:rgba(255,255,255,.45) }
+
+html[data-theme="dark"] app-card-match .ps-match {
+  border-color:rgba(255,255,255,.09);
+  background:linear-gradient(150deg,#202824,#171e1a);
+}
+html[data-theme="dark"] app-card-match .match-card__date>span,
+html[data-theme="dark"] app-card-match .match-card__penalties { color:rgba(255,255,255,.62)!important }
+html[data-theme="dark"] app-card-match .match-card__date strong,
+html[data-theme="dark"] app-card-match .match-card__team .ps-team { color:#fff!important }
+html[data-theme="dark"] app-card-match .match-card__pool {
+  border-color:rgba(77,255,176,.2);
+  background:rgba(77,255,176,.1);
+  color:#8dffcb;
+}
+html[data-theme="dark"] app-card-match .match-card__scoreboard {
+  border-color:rgba(255,255,255,.07);
+  background:rgba(0,0,0,.18);
+}
+html[data-theme="dark"] app-card-match .match-card__crest { background:rgba(77,255,176,.13);color:#8dffcb }
+html[data-theme="dark"] app-card-match .match-card__score {
+  border-color:rgba(255,255,255,.1);
+  background:#111815;
+  color:#fff;
+}
+html[data-theme="dark"] app-card-match .match-card__score--winner { border-color:#4dffb0;background:#4dffb0;color:#14181a }
+html[data-theme="dark"] app-card-match .match-card__vs { color:rgba(255,255,255,.48) }
+html[data-theme="dark"] app-card-match .match-card__status { background:rgba(255,255,255,.09);color:rgba(255,255,255,.72) }
+html[data-theme="dark"] app-card-match .match-card__status--live { background:rgba(255,193,7,.14);color:#ffd76a }
+html[data-theme="dark"] app-card-match .match-card__status--complete { background:rgba(77,255,176,.12);color:#8dffcb }
+
+html[data-theme="dark"] app-statiq .card { border-color:rgba(255,255,255,.1);background:#1b2420;color:#fff }
+html[data-theme="dark"] app-statiq .list-group-item { border-color:rgba(255,255,255,.08);color:rgba(255,255,255,.78) }
+html[data-theme="light"] app-statiq .list-group-item { color:var(--ps-ink) }
+
+html[data-theme="dark"] app-statistique-generale .standings-panel {
+  border:1px solid rgba(255,255,255,.1);
+  background:#1b2420;
+  color:#fff;
+}
+html[data-theme="dark"] app-statistique-generale .standings-heading {
+  border-color:rgba(255,255,255,.1);
+  background:linear-gradient(120deg,#202824,#171e1a);
+}
+html[data-theme="dark"] app-statistique-generale .standings-title { color:#fff }
+html[data-theme="dark"] app-statistique-generale .standings-state,
+html[data-theme="dark"] app-statistique-generale .standings-panel footer { color:rgba(255,255,255,.58)!important }
+html[data-theme="dark"] app-statistique-generale .standings-table {
+  --bs-table-color:rgba(255,255,255,.82);
+  --bs-table-border-color:rgba(255,255,255,.08);
+}
+html[data-theme="dark"] app-statistique-generale .standings-table>thead {
+  --bs-table-bg:#14181a;
+  --bs-table-color:#fff;
+  --bs-table-border-color:#14181a;
+}
+html[data-theme="dark"] app-statistique-generale .standings-table tbody tr.is-leader>* { background:rgba(77,255,176,.12) }
+html[data-theme="dark"] app-statistique-generale .team-name { color:#fff }
+html[data-theme="dark"] app-statistique-generale .standings-rules .badge {
+  border-color:rgba(255,255,255,.12)!important;
+  background:#14181a!important;
+  color:#8dffcb!important;
+}
+
+html[data-theme="dark"] app-profile .profile-page { background:linear-gradient(180deg,#14181a,#111815) }
+html[data-theme="dark"] app-profile .profile-section__heading h2,
+html[data-theme="dark"] app-profile .profile-account h2 { color:#fff }
+html[data-theme="dark"] app-profile .profile-section__heading>.text-secondary { color:rgba(255,255,255,.55)!important }
+html[data-theme="dark"] app-profile .profile-shortcut,
+html[data-theme="dark"] app-profile .profile-account {
+  border:1px solid rgba(255,255,255,.09)!important;
+  background:#1b2420;
+  color:#fff;
+}
+html[data-theme="dark"] app-profile .profile-shortcut:hover { border-color:rgba(77,255,176,.35)!important;color:#fff }
+html[data-theme="dark"] app-profile .profile-shortcut__copy span { color:rgba(255,255,255,.58) }
+html[data-theme="dark"] app-profile .profile-shortcut__arrow { color:#8dffcb }
+html[data-theme="dark"] app-profile .profile-details>div { border-color:rgba(255,255,255,.1) }
+html[data-theme="dark"] app-profile .profile-details dt { color:rgba(255,255,255,.55) }
+html[data-theme="dark"] app-profile .profile-details dd { color:#fff }
+html[data-theme="dark"] app-profile .profile-role-label { color:#8dffcb }
+html[data-theme="dark"] app-profile .profile-security { background:linear-gradient(145deg,#202824,#17201b) }
+html[data-theme="dark"] app-profile .profile-security h3 { color:#fff }
+html[data-theme="dark"] app-profile .profile-security p { color:rgba(255,255,255,.6) }
+
+html[data-theme="dark"] .modal {
+  --bs-modal-bg:#1b2420;
+  --bs-modal-color:#fff;
+  --bs-modal-border-color:rgba(255,255,255,.1);
+}
+html[data-theme="dark"] .modal .form-control,
+html[data-theme="dark"] .modal .form-select {
+  border-color:rgba(255,255,255,.14);
+  background:#111815;
+  color:#fff;
+}
+html[data-theme="dark"] .modal .form-control::placeholder { color:rgba(255,255,255,.48) }
+html[data-theme="dark"] .modal .modal-footer { border-color:rgba(255,255,255,.1) }
 
 @media (max-width: 767.98px) {
   .home-hero__inner { grid-template-columns: 1fr; gap: 0; min-height: auto; padding-top: 4rem; padding-bottom: 2rem; }

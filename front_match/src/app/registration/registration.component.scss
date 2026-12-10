@@ -1,4 +1,22 @@
 
+.registration-page { flex:1 }
+
+:host-context([data-theme="dark"]) .registration-page .card {
+  border:1px solid rgba(255,255,255,.1);
+  background:#1b2420;
+  color:#fff;
+}
+:host-context([data-theme="dark"]) .registration-page h1 { color:#fff }
+:host-context([data-theme="dark"]) .registration-page .text-secondary { color:rgba(255,255,255,.62)!important }
+:host-context([data-theme="dark"]) .registration-page .form-control {
+  border-color:rgba(255,255,255,.15);
+  background:#111815;
+  color:#fff;
+}
+:host-context([data-theme="dark"]) .registration-page .form-control::placeholder { color:rgba(255,255,255,.55) }
+:host-context([data-theme="dark"]) .registration-page .form-floating>label { color:rgba(255,255,255,.6) }
+:host-context([data-theme="dark"]) .registration-page .border-top { border-color:rgba(255,255,255,.12)!important }
+
 .ps-social {
   display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 50%;
   color: var(--ps-forest); text-decoration: none; border: 1px solid var(--bs-border-color);

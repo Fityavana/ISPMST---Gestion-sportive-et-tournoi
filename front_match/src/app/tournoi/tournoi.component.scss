@@ -1,1 +1,31 @@
 /* Aucun style spécifique : Bootstrap + design system global. */
+:host { display:block }
+.tournament-detail-page {
+  flex:1;
+  min-height:0;
+  background:linear-gradient(180deg,#14181a,#111815);
+}
+.tournament-detail-page .container-xl { color:#fff }
+.tournament-detail-page h1 { color:#fff }
+.tournament-detail-page>a { color:rgba(255,255,255,.65)!important }
+.tournament-detail-page .nav-pills.ps-pills {
+  --bs-nav-link-color:rgba(255,255,255,.75);
+  --bs-nav-link-hover-color:#fff;
+  --bs-nav-pills-link-active-color:#14181a;
+  --bs-nav-pills-link-active-bg:var(--ps-mint);
+  background:rgba(255,255,255,.08);
+}
+
+:host-context([data-theme="light"]) .tournament-detail-page {
+  background:linear-gradient(180deg,#edf3ef,#f7faf8);
+}
+:host-context([data-theme="light"]) .tournament-detail-page .container-xl { color:var(--ps-ink) }
+:host-context([data-theme="light"]) .tournament-detail-page h1 { color:var(--ps-ink)!important }
+:host-context([data-theme="light"]) .tournament-detail-page>a { color:#52635a!important }
+:host-context([data-theme="light"]) .tournament-detail-page .nav-pills.ps-pills {
+  --bs-nav-link-color:#40564a;
+  --bs-nav-link-hover-color:#17452f;
+  --bs-nav-pills-link-active-color:#14181a;
+  --bs-nav-pills-link-active-bg:var(--ps-mint);
+  background:rgba(23,69,47,.08);
+}

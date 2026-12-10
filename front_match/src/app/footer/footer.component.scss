@@ -12,3 +12,17 @@
   transition: background-color .2s, color .2s, border-color .2s, transform .2s var(--ps-ease);
 }
 .ps-social:hover { background: var(--ps-mint); border-color: var(--ps-mint); color: var(--ps-graphite-900); transform: translateY(-2px); }
+
+:host-context([data-theme="light"]) .ps-footer {
+  border-top-color: var(--ps-forest-600);
+  background: #e4eee7;
+  color: #52635a!important;
+}
+:host-context([data-theme="light"]) .ps-footer h2 { color: var(--ps-ink)!important; }
+:host-context([data-theme="light"]) .ps-footer__bar { background: rgba(23,69,47,.07); }
+:host-context([data-theme="light"]) .ps-footer__link { color: #52635a; }
+:host-context([data-theme="light"]) .ps-footer__link:hover { color: var(--ps-forest); }
+:host-context([data-theme="light"]) .ps-footer .ps-social {
+  border-color: rgba(23,69,47,.2);
+  color: var(--ps-forest);
+}
